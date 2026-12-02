@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "15 * * * *"
+    - cron: "15,45 * * * *"
 
 permissions: {}
 
@@ -27,6 +27,8 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

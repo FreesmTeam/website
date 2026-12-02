@@ -1,3 +1,4 @@
+// Made by GPT-6.2-Sol. Sorry, I was too lazy
 import { addTemplate, defineNuxtModule } from "nuxt/kit";
 import type { GithubReleaseLinkType } from "~/types/github-release-link.type.ts";
 import type { GithubReleasesType } from "~/types/github-releases.type.ts";
@@ -15,17 +16,37 @@ const assets = {
   "runtime-portable-msvc-arm": /-windows-msvc-arm64-portable-.*\.zip$/i,
 } satisfies Record<GithubReleaseLinkType, RegExp>;
 
-async function latestRelease(): Promise<GithubReleasesType> {
-  const headers: Record<string, string> = { "Accept": "application/vnd.github+json" };
+function fetchLatestRelease(token?: string): Promise<Response> {
+  const headers = new Headers({ "Accept": "application/vnd.github+json" });
 
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const response = await fetch("https://api.github.com/repos/FreesmTeam/FreesmLauncher/releases/latest", {
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+
+  return fetch("https://api.github.com/repos/FreesmTeam/FreesmLauncher/releases/latest", {
     headers,
     "signal": AbortSignal.timeout(20_000),
   });
+}
+
+async function latestRelease(): Promise<GithubReleasesType | undefined> {
+  const token = process.env.GITHUB_TOKEN;
+  let response = await fetchLatestRelease(token);
+  const rateLimited = response.headers.has("retry-after")
+    || response.headers.get("x-ratelimit-remaining") === "0";
+
+  // The launcher release is public and the workflow token is scoped to the website repository.
+  if (token && [401, 403, 404].includes(response.status) && !rateLimited) {
+    response = await fetchLatestRelease();
+  }
 
   if (!response.ok) {
-    throw new Error(`GitHub returned HTTP ${response.status} for the latest release`);
+    const message = `GitHub returned HTTP ${response.status} for the latest release`;
+
+    if (response.status !== 403 && response.status !== 429) throw new Error(message);
+
+    // eslint-disable-next-line no-console
+    console.warn(`${message}. Using the GitHub releases page for download links.`);
+
+    return undefined;
   }
 
   const release = await response.json() as {
@@ -63,7 +84,7 @@ export default defineNuxtModule({
 
     if (!nuxt.options._prepare) {
       try {
-        release = await latestRelease();
+        release = await latestRelease() ?? release;
       } catch (error) {
         if (!nuxt.options.dev) throw error;
         // eslint-disable-next-line no-console
