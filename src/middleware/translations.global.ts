@@ -6,6 +6,10 @@ export default defineNuxtRouteMiddleware(async to => {
   const catalogs = useTranslationCatalogs();
 
   if (!catalogs.value[locale]) {
-    catalogs.value[locale] = await $fetch<TranslationsType>(`${LocaleCatalogPath}/${locale}.json`);
+    const { baseURL } = useRuntimeConfig().app;
+
+    catalogs.value[locale] = await $fetch<TranslationsType>(`${LocaleCatalogPath}/${locale}.json`, {
+      baseURL,
+    });
   }
 });

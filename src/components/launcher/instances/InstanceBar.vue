@@ -27,6 +27,7 @@ const hiddenGroups = ref<
 });
 
 const catStore = useCatPackState();
+const sitePath = useSitePath();
 const instancesStore = useAllInstances();
 const { maximized } = inject<ContextLauncherType>(LauncherContextKey) ?? {
   "maximized": false,
@@ -52,7 +53,7 @@ const { maximized } = inject<ContextLauncherType>(LauncherContextKey) ?? {
         barStates.status ? 'rounded-br-none' : 'rounded-br-md',
         catStore.enabled && 'bg-cover bg-center bg-no-repeat',
       ]"
-      :style="catStore.enabled ? { 'background-image': `url(${catStore.image})` } : {}"
+      :style="catStore.enabled ? { 'background-image': `url(${sitePath(catStore.image)})` } : {}"
     >
       <template
         v-for="group in Object.values(Groups)"

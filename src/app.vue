@@ -14,6 +14,7 @@ import { useAccentAnimation } from "@/lib/stores/misc/accent-animations";
 import { useMobileSwipes } from "@/lib/stores/misc/mobile-swipes";
 
 const route = useRoute();
+const sitePath = useSitePath();
 const catalogs = useTranslationCatalogs();
 const translations = computed(() => catalogs.value[resolveLocale(route.meta.locale)]);
 const scrollLocked = ref(false);
@@ -22,6 +23,8 @@ provide(TranslationsContextKey, translations);
 provide(PageWrapperContextKey, (locked: boolean) => {
   scrollLocked.value = locked;
 });
+
+useHead({ "link": [{ "rel": "icon", "href": sitePath("/favicon.ico") }] });
 
 useHead(() => {
   if (!translations.value) return {};
@@ -44,7 +47,7 @@ useHead(() => {
     "link": page ? Locales.map(code => ({
       "rel"     : "alternate",
       "hreflang": code === "ua" ? "uk" : code,
-      "href"    : localePath(page.Path, code),
+      "href"    : sitePath(localePath(page.Path, code)),
     })) : [],
     "htmlAttrs": { "lang": Info.Code === "ua" ? "uk" : Info.Code },
     "bodyAttrs": { "data-rtl": Info.RTL ? "yes" : undefined },

@@ -4,13 +4,15 @@ const { src, alt, classNames } = defineProps<{
   "alt"        : string;
   "classNames"?: string;
 }>();
+
+const sitePath = useSitePath();
 </script>
 
 <template>
   <img
     loading="lazy"
     :alt="alt"
-    :src="src"
+    :src="sitePath(src)"
     :class="[
       'shrink-0 transition-[opacity] duration-300',
       classNames,

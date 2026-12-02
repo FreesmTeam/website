@@ -48,7 +48,8 @@ export default defineNuxtConfig({
   },
   "nitro": { "prerender": { "routes": Pages.map(page => page.path) } },
   "app"  : {
-    "head": {
+    "baseURL": process.env.BASE_URL,
+    "head"   : {
       "bodyAttrs": { "class": "m-0 bg-catppuccin-950 text-white select-none" },
       "meta"     : [
         { "name": "application-name", "content": "Freesm Launcher" },
@@ -58,7 +59,6 @@ export default defineNuxtConfig({
         { "property": "og:image", "content": "https://freesmlauncher.org/banner.webp" },
         { "property": "og:type", "content": "website" },
       ],
-      "link": [{ "rel": "icon", "href": "/favicon.ico" }],
     },
   },
 });
