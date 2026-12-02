@@ -2,11 +2,9 @@
 import WindowsHeader from "@/components/launcher/headers/WindowsHeader.vue";
 import MacHeader from "@/components/launcher/headers/MacHeader.vue";
 import LinuxHeader from "@/components/launcher/headers/LinuxHeader.vue";
-import { UAParser } from "ua-parser-js";
-import { getPlatformName } from "@/lib/helpers/get-platform-name.ts";
+import { usePlatform } from "@/lib/helpers/use-platform.ts";
 
-const { os } = UAParser(navigator.userAgent);
-const platform = getPlatformName(os?.name);
+const platform = usePlatform();
 
 const { opened, contextKey, onlyCloseButton } = defineProps<{
   "opened"          : boolean;
@@ -17,7 +15,7 @@ const { opened, contextKey, onlyCloseButton } = defineProps<{
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!maximized">
+  <Teleport to="#teleports" :disabled="!maximized">
     <div
       :class="[
         'select-none absolute z-7000 flex flex-col gap-0 rounded-md overflow-hidden',

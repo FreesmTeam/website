@@ -6,8 +6,7 @@ import StatusBar from "@/components/launcher/bars/StatusBar.vue";
 import { provide, readonly, ref } from "vue";
 import { ApplicationName as title, LauncherContextKey } from "@/constants/application.ts";
 import DeleteConfirmationModal from "@/components/launcher/modals/DeleteConfirmationModal.vue";
-import { UAParser } from "ua-parser-js";
-import { getPlatformName } from "@/lib/helpers/get-platform-name.ts";
+import { usePlatform } from "@/lib/helpers/use-platform.ts";
 import WindowsHeader from "@/components/launcher/headers/WindowsHeader.vue";
 import MacHeader from "@/components/launcher/headers/MacHeader.vue";
 import LinuxHeader from "@/components/launcher/headers/LinuxHeader.vue";
@@ -17,8 +16,7 @@ import DesktopWrapper from "@/components/launcher/desktop/DesktopWrapper.vue";
 import { useCurrentInstance } from "@/lib/stores/launcher/current-instance.ts";
 import { EaglerCraftID, EaglerCraftNewestID, EaglerCraftNewID } from "@/constants/launcher.ts";
 
-const { os } = UAParser(navigator.userAgent);
-const platform = getPlatformName(os?.name);
+const platform = usePlatform();
 
 const maximized = ref<boolean>(false);
 const minimized = ref<boolean>(false);
@@ -34,10 +32,10 @@ const barStates = ref<{
 
 const currentInstanceStore = useCurrentInstance();
 
-function maximize() {
+function maximize(): void {
   maximized.value = !maximized.value;
 }
-function minimize() {
+function minimize(): void {
   minimized.value = true;
 
   // Leave instance launched only if it has its modal
@@ -54,7 +52,7 @@ function minimize() {
     }
   }
 }
-function unMinimize() {
+function unMinimize(): void {
   minimized.value = false;
 }
 
@@ -68,7 +66,7 @@ provide<ContextLauncherType>(LauncherContextKey, {
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!maximized">
+  <Teleport to="#teleports" :disabled="!maximized">
     <div
       @contextmenu.prevent
       :class="[
@@ -94,7 +92,7 @@ provide<ContextLauncherType>(LauncherContextKey, {
             :toggle-status="() => barStates.status = !barStates.status"
           />
           <NewsBar v-if="barStates.news" />
-          <InstanceBar :barStates="barStates" />
+          <InstanceBar :bar-states="barStates" />
           <StatusBar v-if="barStates.status" />
         </div>
       </div>

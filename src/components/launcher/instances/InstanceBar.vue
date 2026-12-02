@@ -43,7 +43,7 @@ const { maximized } = inject<ContextLauncherType>(LauncherContextKey) ?? {
   >
     <InstanceCurrent
       v-show="barStates.instance"
-      :barStates="barStates"
+      :bar-states="barStates"
     />
     <div
       :class="[

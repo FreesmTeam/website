@@ -7,7 +7,7 @@ const { shown, toggle, classNames } = defineProps<{
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <Transition name="fade">
       <div
         @click="toggle"

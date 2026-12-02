@@ -19,7 +19,7 @@ export function readThemeGeneratorColors(): typeof DefaultColors {
   if (
     typeof parsed !== "object" ||
     parsed === null ||
-    // a shallow validation that at least one element is present
+    // A shallow validation that at least one element is present
     !("Base" in parsed)
   ) {
     return DefaultColors;

@@ -1,4 +1,4 @@
-const getBatteryStatus = (battery: number) => `battery ${battery * 100}%`;
+const getBatteryStatus = (battery: number): string => `battery ${battery * 100}%`;
 
 export function pfetch({
   platform,

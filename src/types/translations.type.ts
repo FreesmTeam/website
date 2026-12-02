@@ -1,5 +1,5 @@
-import Translations from "@/locales/en.json";
-import type { LocaleType } from "@/types/locale.type.ts";
+import type Translations from "../locales/en.json";
+import type { LocaleType } from "./locale.type.ts";
 
 export type TranslationsType = {
   "Info": {

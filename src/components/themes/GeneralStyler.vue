@@ -12,19 +12,19 @@ const {
   "resetStyles" : () => void;
 }>();
 
-function toggleLayoutBorder() {
+function toggleLayoutBorder(): void {
   modifyStyles({
     ...styles,
     "LayoutBorder": !styles.LayoutBorder,
   });
 }
-function toggleAccentHandlers() {
+function toggleAccentHandlers(): void {
   modifyStyles({
     ...styles,
     "QObject::handle": !styles["QObject::handle"],
   });
 }
-function toggleSettingsViewStyles() {
+function toggleSettingsViewStyles(): void {
   modifyStyles({
     ...styles,
     "QTabWidget::tab-bar": {

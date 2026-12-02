@@ -34,7 +34,7 @@ const currentEmbed = computed((): string => {
 
 const maximized = ref<boolean>(false);
 
-function close() {
+function close(): void {
   currentInstanceStore.setLaunched(undefined);
 }
 

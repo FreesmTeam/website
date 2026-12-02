@@ -1,4 +1,9 @@
-freesmlauncher.org {
+﻿freesmlauncher.org {
+    handle_errors 404 {
+        root * /home/github/website/.output/public
+        rewrite * /404.html
+        file_server
+    }
     handle /feed {
         reverse_proxy localhost:00000
         encode gzip
@@ -9,7 +14,7 @@ freesmlauncher.org {
     }
 
     handle {
-        root * /home/github/website/dist
+        root * /home/github/website/.output/public
         encode gzip
 
         redir /telegram https://t.me/freesmteam
@@ -17,7 +22,7 @@ freesmlauncher.org {
         redir /reddit https://www.reddit.com/r/FreesmLauncher
         redir /successful-login https://old.freesmlauncher.org/successful-login
 
-        try_files {path} /index.html
+        try_files {path} {path}/index.html =404
         file_server {
             hide .git
         }
@@ -41,3 +46,4 @@ freesmlauncher.org {
         }
     }
 }
+

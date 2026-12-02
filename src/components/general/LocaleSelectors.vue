@@ -1,51 +1,40 @@
 <script setup lang="ts">
-import { ExtraInfo, Locales } from "@/constants/locales.ts";
-import { useVibrate } from "@vueuse/core";
-import type { TranslationsType } from "@/types/translations.type.ts";
-import type { LocaleType } from "@/types/locale.type.ts";
-import { ref } from "vue";
-import { fetchTranslations } from "@/lib/helpers/fetch-translations.ts";
+import { localePath } from "@/constants/locales.ts";
+import { useMounted, useVibrate } from "@vueuse/core";
+import languages from "#build/locale-info.json";
 
-const { apply, current } = defineProps<{
-  "apply"  : ((translations: TranslationsType) => void) | undefined;
-  "current": TranslationsType | undefined;
-}>();
+const route = useRoute();
+const mounted = useMounted();
+const emit = defineEmits<{ "selected": [] }>();
 const { vibrate } = useVibrate({ "pattern": [15] });
-const loading = ref<boolean>(false);
 
-async function applyLocale(selected: LocaleType): Promise<void> {
-  loading.value = true;
-
-  try {
-    await fetchTranslations({
-      "locale"         : selected,
-      "setTranslations": apply,
-    });
-
-    vibrate();
-  } catch (error) {
-    console.error(`Couldn't retrieve translations for '${selected}':`, error);
-  }
-
-  loading.value = false;
+function select(): void {
+  vibrate();
+  emit("selected");
 }
 </script>
 
 <template>
-  <button
-    v-for="locale in Locales"
+  <NuxtLink
+    v-for="{ Code: locale, Name, Flag } in languages"
     :key="locale"
-    :disabled="loading"
-    @click="() => applyLocale(locale)"
+    :to="{
+      path: localePath(String(route.meta.basePath ?? '/'), locale),
+      query: mounted ? route.query : undefined,
+      hash: mounted ? route.hash : undefined,
+    }"
+    :lang="locale === 'ua' ? 'uk' : locale"
+    @click="select"
     :class="[
       'w-full flex flex-nowrap gap-4 px-4 py-3 text-lg',
       'first:rounded-t-3xl first:rounded-b-md last:rounded-t-md last:rounded-b-3xl rounded-md',
       'bg-catppuccin-800 sm:bg-transparent sm:gap-2 sm:!rounded-md sm:px-2 sm:py-1',
-      'transition-[background-color,opacity] hover:bg-catppuccin-600 disabled:opacity-60',
-      current?.Info?.Code === locale && '!bg-catppuccin-600 sm:!bg-catppuccin-800 sm:hover:bg-catppuccin-800',
+      'transition-[background-color,opacity] hover:bg-catppuccin-600',
+      route.meta.locale === locale
+        && '!bg-catppuccin-600 sm:!bg-catppuccin-800 sm:hover:bg-catppuccin-800',
     ]"
   >
-    <span class="max-sm:shrink-0">{{ ExtraInfo[locale].Flag }}</span>
-    <span class="max-sm:w-full max-sm:text-center">{{ ExtraInfo[locale].Name }}</span>
-  </button>
+    <span class="max-sm:shrink-0">{{ Flag }}</span>
+    <span class="max-sm:w-full max-sm:text-center">{{ Name }}</span>
+  </NuxtLink>
 </template>

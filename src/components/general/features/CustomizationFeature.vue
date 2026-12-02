@@ -9,7 +9,7 @@ const opened = ref<boolean>(false);
 const target = useTemplateRef<HTMLElement>("target");
 const catPackStore = useCatPackState();
 
-function select({ Image, Name }: { "Image": string; "Name": string }) {
+function select({ Image, Name }: { "Image": string; "Name": string }): void {
   opened.value = false;
   catPackStore.change(Image, Name);
 }

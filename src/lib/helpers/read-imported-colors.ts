@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import type { DefaultColors } from "@/constants/customization.ts";
 
 export async function readImportedColors({

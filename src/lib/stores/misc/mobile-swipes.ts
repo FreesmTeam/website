@@ -3,7 +3,7 @@ import { MobileSwipesKey } from "@/constants/application.ts";
 
 export const useMobileSwipes = defineStore("mobile-swipes", {
   "state": () => ({
-    "enabled": localStorage?.getItem?.(MobileSwipesKey) === "true",
+    "enabled": false,
   }),
   "actions": {
     "toggle"() {

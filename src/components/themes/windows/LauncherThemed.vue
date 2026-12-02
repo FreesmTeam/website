@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* eslint-disable max-lines */
 import Image from "@/components/base/Image.vue";
 
 const {
@@ -50,7 +51,11 @@ const buttons = {
   ],
 };
 
-function getToolBarButtonBackground(name: string, inputBackground: false | string, inputBorderless: boolean) {
+function getToolBarButtonBackground(
+  name: string,
+  inputBackground: false | string,
+  inputBorderless: boolean,
+): string {
   if (name !== "Settings" || (inputBorderless && (inputBackground === false))) {
     return "transparent";
   }
@@ -61,7 +66,10 @@ function getToolBarButtonBackground(name: string, inputBackground: false | strin
 
   return "linear-gradient(to bottom, #ffffff22, #ffffff11)";
 }
-function getToolBarButtonBorderColor(name: string, buttonBorderless: boolean) {
+function getToolBarButtonBorderColor(
+  name: string,
+  buttonBorderless: boolean,
+): "transparent" | "#ffffff27" {
   if (name !== "Settings" || buttonBorderless) {
     return "transparent";
   }
@@ -90,7 +98,11 @@ function getToolBarButtonBorderColor(name: string, buttonBorderless: boolean) {
           :key="button.name"
           class="relative flex flex-nowrap items-center border"
           :style="{
-            background  : getToolBarButtonBackground(button.name, buttonBackground, buttonBorderless),
+            background: getToolBarButtonBackground(
+              button.name,
+              buttonBackground,
+              buttonBorderless,
+            ),
             borderColor : getToolBarButtonBorderColor(button.name, buttonBorderless),
             borderRadius: buttonBorderless ? 0 : '2px',
             padding     : `${buttonPadding}px` || '4px',

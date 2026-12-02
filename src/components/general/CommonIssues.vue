@@ -15,10 +15,10 @@ function extractID(input: string): string {
   // 'pages.faq.issues.{issue}.title'
   const parts: Array<string> = input.split(".");
 
-  // remove the 'title' part
+  // Remove the 'title' part
   parts.pop();
 
-  // return the '{issue}' part
+  // Return the '{issue}' part
   return parts.pop() ?? "unknown";
 }
 
@@ -29,7 +29,7 @@ function scrollIntoSection(hash?: string): void {
     return;
   }
 
-  const scrollElement: HTMLAnchorElement | null = document.querySelector(issueHash);
+  const scrollElement = document.getElementById(issueHash.slice(1));
 
   if (scrollElement === null) {
     return;
@@ -76,7 +76,7 @@ onMounted(scrollIntoSection);
         class="select-text whitespace-pre-wrap pb-4 text-justify text-gray-300 sm:text-lg"
       ></div>
     </template>
-    <Teleport to="body">
+    <Teleport to="#teleports">
       <div
         @click="maximized = undefined"
         v-if="maximized !== undefined"
