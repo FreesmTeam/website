@@ -46,10 +46,10 @@ useHead(() => {
     title,
     "link": page ? Locales.map(code => ({
       "rel"     : "alternate",
-      "hreflang": code === "ua" ? "uk" : code,
+      "hreflang": code,
       "href"    : sitePath(localePath(page.Path, code)),
     })) : [],
-    "htmlAttrs": { "lang": Info.Code === "ua" ? "uk" : Info.Code },
+    "htmlAttrs": { "lang": Info.Code },
     "bodyAttrs": { "data-rtl": Info.RTL ? "yes" : undefined },
     "meta"     : [
       { "name": "description", "content": description },

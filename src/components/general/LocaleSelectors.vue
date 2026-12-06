@@ -26,7 +26,7 @@ function select(): void {
     :lang="locale === 'ua' ? 'uk' : locale"
     @click="select"
     :class="[
-      'w-full flex flex-nowrap gap-4 px-4 py-3 text-lg',
+      'w-full flex flex-nowrap gap-4 px-4 py-3 text-lg text-nowrap',
       'first:rounded-t-3xl first:rounded-b-md last:rounded-t-md last:rounded-b-3xl rounded-md',
       'bg-catppuccin-800 sm:bg-transparent sm:gap-2 sm:!rounded-md sm:px-2 sm:py-1',
       'transition-[background-color,opacity] hover:bg-catppuccin-600',

@@ -120,7 +120,10 @@ body[data-rtl] {
 .animate-shake {
   animation: shake 820ms cubic-bezier(.36,.07,.19,.97) both;
 }
-.animated-accent-text                     { color:            var(--animated-accent) }
+/* 'animated-accent-text' stopped working on a color animation button, so we used '!important'.
+ * Sorry, i just couldn't find the reason despite everything looking the same
+ */
+.animated-accent-text                     { color:            var(--animated-accent) !important; }
 .animated-accent-background               { background-color: var(--animated-accent) }
 .animated-accent-border                   { border-color:     var(--animated-accent) }
 .animated-accent-before-background:before { background-color: var(--animated-accent) }

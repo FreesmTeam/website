@@ -1,4 +1,17 @@
-export const Locales = ["en", "ru", "ua", "es", "pl", "fa", "id"] as const;
+/*
+ * A list of locales that have translations
+ */
+export const Locales = [
+  // These three locales should stay in this ordering
+  "en",
+  "ru",
+  "uk",
+  // The ordering of the next locales is based on the number of speakers worldwide
+  "es",
+  "id",
+  "fa",
+  "pl",
+] as const;
 export const LocaleCatalogPath = "/translations";
 
 export function resolveLocale(locale: unknown): (typeof Locales)[number] {

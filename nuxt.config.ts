@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineNuxtConfig } from "nuxt/config";
-import { Locales, localePath } from "./src/constants/locales.ts";
+import { localePath, Locales } from "./src/constants/locales.ts";
 
 const Views = {
   "/"         : "Home",
