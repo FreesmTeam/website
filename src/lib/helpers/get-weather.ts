@@ -6,7 +6,7 @@ export function getWeather({
 }: {
   "command": string;
   "term"   : WebTerm;
-}) {
+}): void {
   const city = command.slice(8).toLowerCase();
 
   term.pushBelow(`Searching '${city}' on OpenMeteo...`);
@@ -27,7 +27,9 @@ export function getWeather({
           "longitude": data?.results?.[0]?.longitude,
         };
 
-        term.writeBelow(`Getting a weather for '${coords.latitude}, ${coords.longitude}' on OpenMeteo...`);
+        term.writeBelow(
+          `Getting a weather for '${coords.latitude}, ${coords.longitude}' on OpenMeteo...`,
+        );
 
         fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.latitude}&longitude=${coords.longitude}&current=temperature_2m,is_day`)
           .then(response => response

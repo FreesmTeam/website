@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watchEffect } from "vue";
+import { computed, onMounted, ref, shallowRef, watchEffect } from "vue";
 import { CustomizationTabs, DefaultColors, DefaultCSS } from "@/constants/customization.ts";
 import ColorGenerator from "@/components/themes/ColorGenerator.vue";
 import GeneralStyler from "@/components/themes/GeneralStyler.vue";
 import ButtonsStyler from "@/components/themes/ButtonsStyler.vue";
 import LauncherThemed from "@/components/themes/windows/LauncherThemed.vue";
 import SettingsThemed from "@/components/themes/windows/SettingsThemed.vue";
-import { saveAs } from "file-saver";
-import JSZip from "jszip";
 import { transformToCss } from "@/lib/helpers/transform-to-css.ts";
 import { readImportedColors } from "@/lib/helpers/read-imported-colors.ts";
 import { ThemeGeneratorKeys } from "@/constants/application.ts";
@@ -18,11 +16,13 @@ import Highlighter from "@/components/themes/code/Highlighter.vue";
 const selected = ref<typeof CustomizationTabs[number]["Key"]>("colors");
 const codeView = ref<boolean>(false);
 
-const colors = ref<typeof DefaultColors>({ ...DefaultColors, ...(readThemeGeneratorColors()) });
-const styles = shallowRef<typeof DefaultCSS>({ ...DefaultCSS, ...(readThemeGeneratorStyles()) });
+const colors = ref<typeof DefaultColors>({ ...DefaultColors });
+const styles = shallowRef<typeof DefaultCSS>({ ...DefaultCSS });
 
 const currentCode = computed(() => {
-  const computedStyles = transformToCss({ "theme": styles.value, "highlight": colors.value.Highlight });
+  const computedStyles = transformToCss(
+    { "theme": styles.value, "highlight": colors.value.Highlight },
+  );
   const randomKey = Math.floor(Math.random() * 10_000);
 
   return {
@@ -44,7 +44,9 @@ const currentCode = computed(() => {
       {
         "lang" : "css",
         "title": "themeStyle.css",
-        "code" : computedStyles.changed ? computedStyles.result : "/* You didn't change any CSS styles */",
+        "code" : computedStyles.changed
+          ? computedStyles.result
+          : "/* You didn't change any CSS styles */",
       },
     ],
   };
@@ -56,17 +58,17 @@ function selectColor({
 }: {
   "key"  : keyof typeof DefaultColors;
   "color": typeof DefaultColors[keyof typeof DefaultColors];
-}) {
+}): void {
   colors.value[key] = color;
 }
-function resetColors() {
+function resetColors(): void {
   if (!confirm("Are you sure about resetting current colors?")) {
     return;
   }
 
   colors.value = { ...DefaultColors };
 }
-function resetStyles() {
+function resetStyles(): void {
   if (!confirm("Are you sure about resetting all CSS styles (not colors)?")) {
     return;
   }
@@ -74,12 +76,17 @@ function resetStyles() {
   styles.value = { ...DefaultCSS };
 }
 
-function downloadTheme() {
+async function downloadTheme(): Promise<void> {
+  const [{ "default": JSZip }, { "default": saveAs }] = await Promise.all([
+    import("jszip"),
+    import("file-saver"),
+  ]);
   const zip = new JSZip;
   const randomKey = currentCode.value.key;
   const folder = zip.folder(`customTheme${randomKey}`);
 
   if (!folder) {
+    // eslint-disable-next-line no-console
     console.error("Couldn't create a folder for the theme zip");
 
     return;
@@ -92,10 +99,10 @@ function downloadTheme() {
     saveAs(content, `customTheme${randomKey}.zip`);
   });
 }
-function toggleCodeView() {
+function toggleCodeView(): void {
   codeView.value = !codeView.value;
 }
-async function handleImport(event: Event) {
+async function handleImport(event: Event): Promise<void> {
   const importedColors = await readImportedColors({ event });
 
   if (importedColors === 0) {
@@ -116,20 +123,24 @@ async function handleImport(event: Event) {
   };
 }
 
-function modifyStyles(newStyles: typeof DefaultCSS) {
+function modifyStyles(newStyles: typeof DefaultCSS): void {
   styles.value = newStyles;
 }
 
-watchEffect(() => {
-  localStorage.setItem(ThemeGeneratorKeys.Colors, JSON.stringify(colors.value));
-  localStorage.setItem(ThemeGeneratorKeys.Styles, JSON.stringify(styles.value));
+onMounted(() => {
+  colors.value = { ...DefaultColors, ...readThemeGeneratorColors() };
+  styles.value = { ...DefaultCSS, ...readThemeGeneratorStyles() };
+  watchEffect(() => {
+    localStorage.setItem(ThemeGeneratorKeys.Colors, JSON.stringify(colors.value));
+    localStorage.setItem(ThemeGeneratorKeys.Styles, JSON.stringify(styles.value));
+  });
 });
 </script>
 
 <template>
   <div class="mx-auto my-12 max-w-240 flex flex-col gap-4 px-4">
     <div
-      class="relative w-full flex flex-wrap gap-0 overflow-x-auto rounded-md bg-catppuccin-900 sm:flex-nowrap"
+      class="pager-touch-surface relative w-full flex flex-wrap gap-0 overflow-x-auto rounded-md bg-catppuccin-900 sm:flex-nowrap"
     >
       <div class="flex shrink-0 gap-0 sm:flex-col">
         <button

@@ -1,6 +1,6 @@
 /* Global */
 :root {
-  color-scheme: dark; /* make browser's scrollbar dark themed */
+  color-scheme:      dark; /* make browser's scrollbar dark themed */
   --animated-accent: #cba6f7;
 }
 
@@ -20,21 +20,82 @@ body[data-rtl] {
 
 /* Vue transitions */
 .slide-fade-enter-active, .slide-fade-leave-active {
-  transition: opacity .3s cubic-bezier(0,.65,.35,1), transform .3s cubic-bezier(0,.65,.35,1);
+  transition: opacity .3s cubic-bezier(0,.65,.35,1),
+              transform .3s cubic-bezier(0,.65,.35,1);
 }
 .slide-fade-enter-from, .slide-fade-leave-to {
-  opacity: 0;
+  opacity:   0;
   transform: translateY(16px);
 }
 
-.page-enter-active {
-  transition: opacity .3s cubic-bezier(0,.65,.35,1), transform .3s cubic-bezier(0,.65,.35,1);
+/* Mobile swipe transition stuff */
+.pager {
+  --page-travel: 36px;
+
+  position: relative;
+  width:    100%;
+  height:   calc(100svh - 80px);
+  overflow: hidden;
 }
-.page-enter-from, .page-leave-to {
-  opacity: 0;
+
+@media (min-width: 1316px) {
+  .pager { height: 100svh }
 }
-.page-enter-from {
-  transform: translateX(32px);
+
+.pager-enabled,
+.pager-enabled .pager-panel,
+.pager-enabled .pager-touch-surface {
+  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+}
+.pager-backwards { --page-travel: -36px }
+.pager-panel {
+  position: relative;
+  display:  grid;
+
+  /*
+   * Child elements being too wide also widen the page wrapper,
+   * which makes navigation jitter a bit, so we make sure the page wrapper will not widen
+   */
+  grid-template-columns: minmax(0, 1fr);
+  align-content:         start;
+  width:                 100%;
+  height:                100%;
+  overflow-x:            hidden;
+  overflow-y:            auto;
+}
+.pager-panel > * { grid-area: 1 / 1 }
+.pager-preview {
+  background-color: #09090e;
+  pointer-events:   none;
+  position:         absolute;
+  inset:            0;
+}
+
+/* Move the outgoing and incoming pages in the same direction */
+.pager-slide-enter-active {
+  z-index:    1;
+  transition: transform 320ms cubic-bezier(.2, 0, 0, 1),
+              opacity 180ms linear 70ms;
+}
+.pager-slide-leave-active {
+  pointer-events: none;
+  transition:     transform 220ms cubic-bezier(.4, 0, .8, 1),
+                  opacity 110ms linear;
+}
+
+.pager-slide-enter-from {
+  opacity:   0;
+  transform: translateX(var(--page-travel));
+}
+.pager-slide-leave-to {
+  opacity:   0;
+  transform: translateX(calc(-1 * var(--page-travel)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager-slide-enter-active, .pager-slide-leave-active { transition: none }
+  .pager-slide-enter-from,   .pager-slide-leave-to     { transform:  none }
 }
 
 .fade-enter-active, .fade-leave-active {
@@ -59,9 +120,12 @@ body[data-rtl] {
 .animate-shake {
   animation: shake 820ms cubic-bezier(.36,.07,.19,.97) both;
 }
-.animated-accent-text { color: var(--animated-accent) }
-.animated-accent-background { background-color: var(--animated-accent) }
-.animated-accent-border { border-color: var(--animated-accent) }
+/* 'animated-accent-text' stopped working on a color animation button, so we used '!important'.
+ * Sorry, i just couldn't find the reason despite everything looking the same
+ */
+.animated-accent-text                     { color:            var(--animated-accent) !important; }
+.animated-accent-background               { background-color: var(--animated-accent) }
+.animated-accent-border                   { border-color:     var(--animated-accent) }
 .animated-accent-before-background:before { background-color: var(--animated-accent) }
 
 /* Keyframes */
@@ -78,8 +142,8 @@ body[data-rtl] {
   }
 }
 @keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0) }
-  20%, 80% { transform: translate3d(2px, 0, 0) }
+  10%, 90%      { transform: translate3d(-1px, 0, 0) }
+  20%, 80%      { transform: translate3d(2px, 0, 0)  }
   30%, 50%, 70% { transform: translate3d(-4px, 0, 0) }
-  40%, 60% { transform: translate3d(4px, 0, 0) }
+  40%, 60%      { transform: translate3d(4px, 0, 0)  }
 }

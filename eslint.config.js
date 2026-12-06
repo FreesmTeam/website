@@ -1,31 +1,32 @@
-import { includeIgnoreFile } from "@eslint/compat";
-import { globalIgnores } from "eslint/config";
-import { defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
-import stylistic from "@stylistic/eslint-plugin";
-import eslintPluginUnicorn from "eslint-plugin-unicorn";
-import pluginVue from "eslint-plugin-vue";
-import unocss from "@unocss/eslint-config/flat";
-import globals from "globals";
 import { fileURLToPath } from "node:url";
 
-// Get a '.gitignore' absolute path
+import { includeIgnoreFile } from "@eslint/compat";
+import stylistic from "@stylistic/eslint-plugin";
+import unocss from "@unocss/eslint-config/flat";
+import { defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
+import eslintPluginUnicorn from "eslint-plugin-unicorn";
+import pluginVue from "eslint-plugin-vue";
+import globals from "globals";
+
+// Get an absolute path of the '.gitignore' file
 const gitIgnorePath = fileURLToPath(
   new URL(".gitignore", import.meta.url),
 );
 
+/**
+ * Taken from https://github.com/kaede-basement/kaede
+ */
 export default defineConfigWithVueTs(
-  // Ignore linting for every file or directory that '.gitignore' contains
+  // Ignore linting for every path that is specified in '.gitignore'
   includeIgnoreFile(gitIgnorePath),
-  // Also ignore './src-tauri', because it contains Rust code
-  globalIgnores(["./src-tauri"]),
   vueTsConfigs.recommended,
   pluginVue.configs["flat/essential"],
-  // Unicorn's eslint plugin configuration
+  // Include the recommended configuration for the Unicorn ESLint plugin
   eslintPluginUnicorn.configs.recommended,
-  // UnoCSS's eslint plugin configuration
+  // Include the default configuration for the UnoCSS ESLint plugin
   unocss,
 
-  // Own eslint configuration
+  // Overwrite ESLint configurations in the opinionated way
   {
     "languageOptions": {
       "sourceType": "module",
@@ -39,54 +40,113 @@ export default defineConfigWithVueTs(
     "rules": {
 
       /* Disabled rules */
-      "vue/multi-word-component-names"    : ["off"], // why do I need to use multiple words for a 'Layout' component, for example?
-      "vue/no-multiple-template-root"     : ["off"], // no need for this rule since Vue 3.x
-      "unicorn/no-null"                   : ["off"], // 'JSON.stringify' second argument doesn't accept 'undefined' to save formatting
-      "unicorn/prefer-global-this"        : ["off"], // no need for this rule because app is CSR and Web Workers will not be used
-      "unicorn/prefer-top-level-await"    : ["off"], // broken
-      "unicorn/prefer-query-selector"     : ["off"],
-      "unicorn/no-array-sort"             : ["off"], // the recommended 'toSorted()' function was added only in 2023
-      "@stylistic/no-multi-spaces"        : ["off"], // conflict with eslint@stylistic/key-spacing
-      "@stylistic/line-comment-position"  : ["off"],
-      "@stylistic/linebreak-style"        : ["off"],
-      "@stylistic/eol-last"               : ["off"],
-      "@stylistic/object-property-newline": ["off"],
+      // Not all components need multi-word names, e.g. 'Layout.vue'
+      "vue/multi-word-component-names"   : ["off"],
+      // Not needed since Vue 3.x
+      "vue/no-multiple-template-root"    : ["off"],
+      // The second argument of 'JSON#stringify' does not accept 'undefined' to save formatting
+      "unicorn/no-null"                  : ["off"],
+      // Not needed for fully client-side applications with no Web Workers used
+      "unicorn/prefer-global-this"       : ["off"],
+      // Top level await appears to be broken
+      "unicorn/prefer-top-level-await"   : ["off"],
+      // 'document#getElementById' is faster and easier to use
+      "unicorn/prefer-query-selector"    : ["off"],
+      // Requires a different compiler lib version
+      "unicorn/prefer-at"                : ["off"],
+      // Requires a different compiler lib version
+      "unicorn/no-array-reverse"         : ["off"],
+      // Requires a different compiler lib version
+      "unicorn/prefer-string-replace-all": ["off"],
+      // Conflicts with 'eslint@stylistic/key-spacing'
+      "@stylistic/no-multi-spaces"       : ["off"],
+      // Conflicts with git
+      "@stylistic/linebreak-style"       : ["off"],
+      // Conflicts with git
+      "@stylistic/eol-last"              : ["off"],
+
+      /* Important */
+      "@stylistic/semi"              : ["error", "always"],
+      "@stylistic/no-confusing-arrow": ["error", {
+        "allowParens"       : true,
+        "onlyOneSimpleParam": false,
+      }],
+      "@stylistic/no-floating-decimal"         : ["error"],
+      "@stylistic/max-statements-per-line"     : ["error", { "max": 1 }],
+      "@stylistic/one-var-declaration-per-line": ["error", "always"],
+      "vue/block-lang"                         : ["error", {
+        "script": {
+          "lang": "ts",
+        },
+      }],
+      "vue/component-api-style": ["error", ["script-setup"]],
+
+      /* ESLint */
+      "capitalized-comments": ["warn", "always"],
+      "max-lines"           : ["warn", {
+        "max"           : 250,
+        "skipBlankLines": true,
+        "skipComments"  : true,
+      }],
+      "no-console": "warn",
+
+      /* TypeScript */
+      "@typescript-eslint/explicit-function-return-type": ["warn"],
+      "@typescript-eslint/no-unused-vars"               : ["warn"],
 
       /* Vue */
+      "vue/attribute-hyphenation": ["warn", "always", {
+        "ignore"    : [],
+        "ignoreTags": [],
+      }],
+      "vue/component-name-in-template-casing": ["warn", "PascalCase", {
+        "registeredComponentsOnly": true,
+        "ignores"                 : [],
+      }],
+      "vue/no-duplicate-attributes": ["warn", {
+        "allowCoexistClass": true,
+        "allowCoexistStyle": true,
+      }],
+      "vue/no-unused-vars" : ["warn"],
       "vue/no-extra-parens": ["warn", "all", { "nestedBinaryExpressions": true }],
       "vue/max-len"        : ["warn", {
-        "code"                     : 110,
-        "ignoreComments"           : true,
-        "ignoreTrailingComments"   : true,
+        "code"                     : 100,
+        "ignoreComments"           : false,
+        "ignoreTrailingComments"   : false,
         "ignoreHTMLAttributeValues": true,
         "ignoreHTMLTextContents"   : true,
         "ignoreUrls"               : true,
       }],
 
       /* Unicorn */
-      "unicorn/filename-case"        : ["warn", { "cases": { "kebabCase": true, "pascalCase": true } }],
+      "unicorn/filename-case": ["warn", {
+        "cases": {
+          "kebabCase" : true,
+          "pascalCase": true,
+        },
+      }],
       "unicorn/prevent-abbreviations": ["warn"],
 
       /* Stylistic */
-      "@stylistic/array-bracket-newline"         : ["error", "consistent"],
-      "@stylistic/array-bracket-spacing"         : ["error", "never"],
-      "@stylistic/array-element-newline"         : ["error", "consistent"],
+      "@stylistic/array-bracket-newline"         : ["warn", "consistent"],
+      "@stylistic/array-bracket-spacing"         : ["warn", "never"],
+      "@stylistic/array-element-newline"         : ["warn", "consistent"],
       "@stylistic/arrow-parens"                  : ["warn", "as-needed"],
-      "@stylistic/arrow-spacing"                 : ["error", { "before": true, "after": true }],
-      "@stylistic/block-spacing"                 : ["error", "always"],
-      "@stylistic/brace-style"                   : ["error", "1tbs"],
+      "@stylistic/arrow-spacing"                 : ["warn", { "before": true, "after": true }],
+      "@stylistic/block-spacing"                 : ["warn", "always"],
+      "@stylistic/brace-style"                   : ["warn", "1tbs"],
       "@stylistic/comma-dangle"                  : ["warn", "always-multiline"],
-      "@stylistic/comma-spacing"                 : ["error", { "before": false, "after": true }],
-      "@stylistic/comma-style"                   : ["error", "last"],
-      "@stylistic/computed-property-spacing"     : ["error", "never"],
-      "@stylistic/curly-newline"                 : ["error", { "consistent": true }],
-      "@stylistic/function-call-argument-newline": ["error", "consistent"],
-      "@stylistic/function-call-spacing"         : ["error", "never"],
-      "@stylistic/generator-star-spacing"        : ["error", "before"],
-      "@stylistic/implicit-arrow-linebreak"      : ["error", "beside"],
-      "@stylistic/indent"                        : ["error", 2, { "SwitchCase": 1 }],
-      "@stylistic/indent-binary-ops"             : ["error", 2],
-      "@stylistic/key-spacing"                   : ["error", {
+      "@stylistic/comma-spacing"                 : ["warn", { "before": false, "after": true }],
+      "@stylistic/comma-style"                   : ["warn", "last"],
+      "@stylistic/computed-property-spacing"     : ["warn", "never"],
+      "@stylistic/curly-newline"                 : ["warn", { "consistent": true }],
+      "@stylistic/function-call-argument-newline": ["warn", "consistent"],
+      "@stylistic/function-call-spacing"         : ["warn", "never"],
+      "@stylistic/generator-star-spacing"        : ["warn", "after"],
+      "@stylistic/implicit-arrow-linebreak"      : ["warn", "beside"],
+      "@stylistic/indent"                        : ["warn", 2, { "SwitchCase": 1 }],
+      "@stylistic/indent-binary-ops"             : ["warn", 2],
+      "@stylistic/key-spacing"                   : ["warn", {
         "beforeColon": false,
         "afterColon" : true,
         "mode"       : "strict",
@@ -97,17 +157,17 @@ export default defineConfigWithVueTs(
           "mode"       : "strict",
         },
       }],
-      "@stylistic/keyword-spacing"     : ["error", { "before": true, "after": true }],
-      "@stylistic/lines-around-comment": ["error", {
+      "@stylistic/keyword-spacing"      : ["warn", { "before": true, "after": true }],
+      "@stylistic/line-comment-position": ["warn", { "position": "above" }],
+      "@stylistic/lines-around-comment" : ["warn", {
         "beforeBlockComment": true,
         "allowBlockStart"   : true,
       }],
-      "@stylistic/lines-between-class-members": ["error", "always", {
+      "@stylistic/lines-between-class-members": ["warn", "always", {
         "exceptAfterOverload"  : true,
         "exceptAfterSingleLine": true,
       }],
-      "@stylistic/max-statements-per-line": ["error", { "max": 1 }],
-      "@stylistic/member-delimiter-style" : ["error", {
+      "@stylistic/member-delimiter-style": ["warn", {
         "multiline": {
           "delimiter"  : "semi",
           "requireLast": true,
@@ -118,12 +178,10 @@ export default defineConfigWithVueTs(
         },
         "multilineDetection": "brackets",
       }],
-      "@stylistic/multiline-comment-style" : ["error", "starred-block"],
+      "@stylistic/multiline-comment-style" : ["warn", "starred-block"],
       "@stylistic/new-parens"              : ["warn", "never"],
       "@stylistic/newline-per-chained-call": ["warn", { "ignoreChainWithDepth": 2 }],
-      "@stylistic/no-confusing-arrow"      : ["error", { "allowParens": true, "onlyOneSimpleParam": false }],
-      "@stylistic/no-extra-semi"           : ["error"],
-      "@stylistic/no-floating-decimal"     : ["error"],
+      "@stylistic/no-extra-semi"           : ["warn"],
       "@stylistic/no-mixed-operators"      : ["warn", {
         "groups": [
           ["+", "-", "*", "/", "%", "**"],
@@ -134,18 +192,17 @@ export default defineConfigWithVueTs(
         ],
         "allowSamePrecedence": true,
       }],
-      "@stylistic/no-mixed-spaces-and-tabs"        : ["error"],
-      "@stylistic/no-multiple-empty-lines"         : ["error", { "max": 3, "maxEOF": 1 }],
-      "@stylistic/no-tabs"                         : ["error"],
-      "@stylistic/no-trailing-spaces"              : ["error"],
-      "@stylistic/no-whitespace-before-property"   : ["error"],
-      "@stylistic/nonblock-statement-body-position": ["error", "beside"],
-      "@stylistic/object-curly-newline"            : ["error", { "consistent": true }],
-      "@stylistic/object-curly-spacing"            : ["error", "always"],
-      "@stylistic/one-var-declaration-per-line"    : ["error", "always"],
-      "@stylistic/padded-blocks"                   : ["error", "never"],
+      "@stylistic/no-mixed-spaces-and-tabs"        : ["warn"],
+      "@stylistic/no-multiple-empty-lines"         : ["warn", { "max": 3, "maxEOF": 1 }],
+      "@stylistic/no-tabs"                         : ["warn"],
+      "@stylistic/no-trailing-spaces"              : ["warn"],
+      "@stylistic/no-whitespace-before-property"   : ["warn"],
+      "@stylistic/nonblock-statement-body-position": ["warn", "beside"],
+      "@stylistic/object-curly-newline"            : ["warn", { "consistent": true }],
+      "@stylistic/object-curly-spacing"            : ["warn", "always"],
+      "@stylistic/padded-blocks"                   : ["warn", "never"],
       "@stylistic/padding-line-between-statements" : [
-        "error",
+        "warn",
         { "blankLine": "always", "prev": "*", "next": "return" },
         { "blankLine": "always", "prev": ["const", "let", "var"], "next": "*" },
         { "blankLine": "any", "prev": ["const", "let", "var"], "next": ["const", "let", "var"] },
@@ -153,29 +210,28 @@ export default defineConfigWithVueTs(
         { "blankLine": "any", "prev": "directive", "next": "directive" },
       ],
       "@stylistic/quote-props"                : ["warn", "always"],
-      "@stylistic/quotes"                     : ["error", "double"],
-      "@stylistic/rest-spread-spacing"        : ["error"],
-      "@stylistic/semi"                       : ["error", "always"],
-      "@stylistic/semi-spacing"               : ["error", { "before": false, "after": true }],
-      "@stylistic/semi-style"                 : ["error", "last"],
-      "@stylistic/space-before-blocks"        : ["error", "always"],
-      "@stylistic/space-before-function-paren": ["error", {
+      "@stylistic/quotes"                     : ["warn", "double"],
+      "@stylistic/rest-spread-spacing"        : ["warn"],
+      "@stylistic/semi-spacing"               : ["warn", { "before": false, "after": true }],
+      "@stylistic/semi-style"                 : ["warn", "last"],
+      "@stylistic/space-before-blocks"        : ["warn", "always"],
+      "@stylistic/space-before-function-paren": ["warn", {
         "anonymous" : "always",
         "named"     : "never",
         "asyncArrow": "always",
         "catch"     : "always",
       }],
-      "@stylistic/space-in-parens"         : ["error", "never"],
-      "@stylistic/space-unary-ops"         : ["error", { "words": true, "nonwords": false }],
-      "@stylistic/spaced-comment"          : ["error", "always"],
-      "@stylistic/switch-colon-spacing"    : ["error", { "after": true, "before": false }],
-      "@stylistic/template-curly-spacing"  : ["error", "never"],
-      "@stylistic/template-tag-spacing"    : ["error", "never"],
-      "@stylistic/type-generic-spacing"    : ["error"],
-      "@stylistic/type-named-tuple-spacing": ["error"],
-      "@stylistic/wrap-iife"               : ["error", "inside"],
-      "@stylistic/wrap-regex"              : ["error"],
-      "@stylistic/yield-star-spacing"      : ["error", { "before": false, "after": true }],
+      "@stylistic/space-in-parens"         : ["warn", "never"],
+      "@stylistic/space-unary-ops"         : ["warn", { "words": true, "nonwords": false }],
+      "@stylistic/spaced-comment"          : ["warn", "always"],
+      "@stylistic/switch-colon-spacing"    : ["warn", { "after": true, "before": false }],
+      "@stylistic/template-curly-spacing"  : ["warn", "never"],
+      "@stylistic/template-tag-spacing"    : ["warn", "never"],
+      "@stylistic/type-generic-spacing"    : ["warn"],
+      "@stylistic/type-named-tuple-spacing": ["warn"],
+      "@stylistic/wrap-iife"               : ["warn", "inside"],
+      "@stylistic/wrap-regex"              : ["warn"],
+      "@stylistic/yield-star-spacing"      : ["warn", { "before": false, "after": true }],
     },
   },
 );

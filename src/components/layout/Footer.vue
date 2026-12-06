@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { localePath } from "@/constants/locales.ts";
 import Image from "@/components/base/Image.vue";
 import { FooterLinks } from "@/constants/routes.ts";
 import { inject } from "vue";
 import type { TranslationsReferenceType } from "@/types/translations-reference.type.ts";
 import { TranslationsContextKey } from "@/constants/application.ts";
 
+const currentRoute = useRoute();
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
 </script>
 
@@ -12,13 +14,13 @@ const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
   <div class="sticky bottom-0 left-0 right-0 z-0 h-91 flex justify-center bg-catppuccin-925 p-8 sm:h-58">
     <div class="max-w-320 w-full flex flex-col flex-nowrap gap-4 sm:flex-row sm:justify-between">
       <div class="flex flex-col items-center gap-2 sm:items-start">
-        <RouterLink to="/">
+        <NuxtLink :to="localePath('/', currentRoute.meta.locale)">
           <Image
             class-names="h-10"
             src="/freesm-launcher-logo.webp"
             alt="Freesm Launcher logo"
           />
-        </RouterLink>
+        </NuxtLink>
         <p class="select-text text-gray-400 max-sm:text-sm">
           {{ translations?.Messages?.["footer.short-description"] }}
         </p>
@@ -38,15 +40,17 @@ const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
             {{ translations?.Messages?.[section.title] }}
           </p>
           <div class="flex flex-row items-center gap-2 sm:flex-col sm:items-start">
-            <a
+            <NuxtLink
               v-for="link in section.links"
               :key="link.name"
-              :href="link.link"
-              target="_blank"
+              :to="link.link.startsWith('/')
+                ? localePath(link.link, currentRoute.meta.locale)
+                : link.link"
+              :target="link.link.startsWith('/') ? undefined : '_blank'"
               class="text-center text-wrap text-gray-400 leading-5 underline-offset-[5px] sm:text-start max-sm:text-sm hover:underline"
             >
               {{ translations?.Messages?.[link.name] }}
-            </a>
+            </NuxtLink>
           </div>
         </div>
       </div>

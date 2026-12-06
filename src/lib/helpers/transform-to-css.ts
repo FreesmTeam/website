@@ -22,7 +22,6 @@ function createCssClass({
   }
 
   const classSelectors = labels.map((label: string, _: number, array: Array<string>) => {
-    // eslint-disable-next-line unicorn/prefer-at
     if (array[array.length - 1] === label) {
       return "\n" + label;
     }
@@ -89,7 +88,9 @@ export function transformToCss({
   const tabBarTabHover = createCssClass({
     "labels"    : ["QTabBar::tab:hover"],
     "properties": [
-      { "name": "background-color", "value": theme["QTabBar::tab:hover"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QTabBar::tab:hover"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QTabBar::tab:hover"]["background-color"],
     "earlyReturn": !theme["QTabBar::tab"].border,
@@ -97,7 +98,9 @@ export function transformToCss({
   const tabBarTabSelected = createCssClass({
     "labels"    : ["QTabBar::tab:selected"],
     "properties": [
-      { "name": "background-color", "value": theme["QTabBar::tab:selected"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QTabBar::tab:selected"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QTabBar::tab:selected"]["background-color"],
     "earlyReturn": !theme["QTabBar::tab"].border,
@@ -132,7 +135,9 @@ export function transformToCss({
   const toolButtonHover = createCssClass({
     "labels"    : ["QToolButton:hover"],
     "properties": [
-      { "name": "background-color", "value": theme["QToolButton:hover"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QToolButton:hover"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QToolButton:hover"]["background-color"],
     "earlyReturn": !theme["QToolButton"].border,
@@ -140,7 +145,9 @@ export function transformToCss({
   const pushButtonHover = createCssClass({
     "labels"    : ["QPushButton:hover"],
     "properties": [
-      { "name": "background-color", "value": theme["QPushButton:hover"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QPushButton:hover"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QPushButton:hover"]["background-color"],
     "earlyReturn": !theme["QPushButton"].border,
@@ -148,7 +155,9 @@ export function transformToCss({
   const toolButtonPressed = createCssClass({
     "labels"    : ["QToolButton:pressed"],
     "properties": [
-      { "name": "background-color", "value": theme["QToolButton:pressed"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QToolButton:pressed"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QToolButton:pressed"]["background-color"],
     "earlyReturn": !theme["QToolButton"].border,
@@ -156,7 +165,9 @@ export function transformToCss({
   const pushButtonPressed = createCssClass({
     "labels"    : ["QPushButton:pressed"],
     "properties": [
-      { "name": "background-color", "value": theme["QPushButton:pressed"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QPushButton:pressed"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QPushButton:pressed"]["background-color"],
     "earlyReturn": !theme["QPushButton"].border,
@@ -164,7 +175,9 @@ export function transformToCss({
   const toolButtonOn = createCssClass({
     "labels"    : ["QToolButton:on"],
     "properties": [
-      { "name": "background-color", "value": theme["QToolButton:on"]["background-color"], "unit": "" },
+      { "name" : "background-color",
+        "value": theme["QToolButton:on"]["background-color"],
+        "unit" : "" },
     ],
     "comparison" : theme["QToolButton:on"]["background-color"],
     "earlyReturn": !theme["QToolButton"].border,
@@ -179,7 +192,7 @@ export function transformToCss({
     "comparison": theme["QObject::handle"],
   });
 
-  // we could just JSON#stringify both objects and compare them as strings... maybe?
+  // We could just JSON#stringify both objects and compare them as strings... maybe?
   const changed = "" !==
     layout +
     tabWidgetPane +

@@ -6,13 +6,18 @@ export function fetchUrl({
 }: {
   "command": string;
   "term"   : WebTerm;
-}) {
+}): void {
   const url = command.slice(6);
   const t1 = performance.now();
 
   term.writeBelow(`Fetching ${url}...`);
 
-  if (url.includes(".jpeg") || url.includes(".webp") || url.includes(".jpg") || url.includes(".png")) {
+  if (
+    url.includes(".jpeg") ||
+    url.includes(".webp") ||
+    url.includes(".jpg")  ||
+    url.includes(".png")
+  ) {
     term.write(`
 An image:
 

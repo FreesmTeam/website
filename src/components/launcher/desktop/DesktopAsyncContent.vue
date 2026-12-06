@@ -7,14 +7,14 @@ import LinuxHeader from "@/components/launcher/headers/LinuxHeader.vue";
 import {
   DesktopTerminalContextKey,
   TranslationsContextKey,
-  TranslationsSelectorContextKey,
 } from "@/constants/application.ts";
 import type { ContextLauncherType } from "@/types/context-launcher.type.ts";
 import DesktopMenu from "@/components/launcher/desktop/DesktopMenu.vue";
 import { UAParser } from "ua-parser-js";
 import { getPlatformName } from "@/lib/helpers/get-platform-name.ts";
 import { executeTerminalCommand } from "@/lib/helpers/execute-terminal-command.ts";
-import type { TranslationsSelectorType } from "@/types/translations-selector.type.ts";
+import { localePath } from "@/constants/locales.ts";
+import type { LocaleType } from "@/types/locale.type.ts";
 import type { TranslationsReferenceType } from "@/types/translations-reference.type.ts";
 
 const { open } = defineProps<{
@@ -22,7 +22,16 @@ const { open } = defineProps<{
 }>();
 
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
-const selectTranslations = inject<TranslationsSelectorType>(TranslationsSelectorContextKey);
+const router = useRouter();
+const route = useRoute();
+
+function selectLocale(locale: LocaleType): void {
+  router.push({
+    "path" : localePath(String(route.meta.basePath ?? "/"), locale),
+    "query": route.query,
+    "hash" : route.hash,
+  });
+}
 
 const { os, browser, engine } = UAParser(navigator.userAgent);
 const platform = getPlatformName(os?.name);
@@ -77,13 +86,14 @@ onMounted(() => {
     },
   });
 
-  closeTerminal.value = () => {
+  closeTerminal.value = (): void => {
     apps.value.terminal = false;
     setTimeout(() => {
       term.clearTerminal();
       term.display.pushContent("Welcome to " +
         "<span class='" +
-        "animated-accent-text transition-[color] duration-2000 ease-linear brightness-70 underline" +
+        "animated-accent-text transition-[color] duration-2000 ease-linear " +
+        "brightness-70 underline" +
         "'>" +
         "Freesm 1.0 LTS" +
         "</span> (GNU/Linux 6.8.0-36-generic x86_64)\n* help", true);
@@ -107,10 +117,10 @@ onMounted(() => {
     }) => {
       editor.value = state;
     },
-    "locale"         : translations?.value?.Info?.Code ?? "en",
-    "setTranslations": selectTranslations ?? (() => {}),
+    "locale": translations?.value?.Info?.Code ?? "en",
+    selectLocale,
   }));
-  // for mobile phones
+  // For mobile phones
   term.on("input", command => {
     if (!command.endsWith("\n")) {
       return;
@@ -118,7 +128,7 @@ onMounted(() => {
 
     executeTerminalCommand({
       term,
-      // since 'command' contains '\n', we need to remove it (it counts as two chars)
+      // Since 'command' contains '\n', we need to remove it (it counts as two chars)
       "command" : command.slice(0, -1),
       "platform": platform.toLowerCase(),
       "browser" : browser?.toString?.()?.toLowerCase?.() ?? "unknown",
@@ -131,8 +141,8 @@ onMounted(() => {
       }) => {
         editor.value = state;
       },
-      "locale"         : translations?.value?.Info?.Code ?? "en",
-      "setTranslations": selectTranslations ?? (() => {}),
+      "locale": translations?.value?.Info?.Code ?? "en",
+      selectLocale,
     });
   });
 });
@@ -219,7 +229,7 @@ provide<ContextLauncherType>(DesktopTerminalContextKey, {
           invert-colors
           :context-key="DesktopTerminalContextKey"
         />
-        <div v-show="editor.opened" class="w-full flex flex-nowrap bg-white text-black font-[Menlo,Monaco,'Courier_New',monospace]">
+        <div v-show="editor.opened" class="w-full flex flex-nowrap bg-white text-black font-mono">
           <button @click="editor.save" class="w-fit px-2 text-[11px] hover:bg-[#eff0f1] sm:text-[14px]">
             Save
           </button>

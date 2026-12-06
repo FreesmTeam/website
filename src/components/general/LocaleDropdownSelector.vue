@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { inject, ref, useTemplateRef } from "vue";
-import type { TranslationsSelectorType } from "@/types/translations-selector.type.ts";
 import { onClickOutside } from "@vueuse/core";
 import LocaleSelectors from "@/components/general/LocaleSelectors.vue";
 import type { TranslationsReferenceType } from "@/types/translations-reference.type.ts";
-import { TranslationsContextKey, TranslationsSelectorContextKey } from "@/constants/application.ts";
+import { TranslationsContextKey } from "@/constants/application.ts";
 
 const opened = ref<boolean>(false);
 
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
-const selectTranslations = inject<TranslationsSelectorType>(TranslationsSelectorContextKey);
 
-function toggleMenu() {
+function toggleMenu(): void {
   opened.value = !opened.value;
 }
 
@@ -31,7 +29,7 @@ onClickOutside(target, event => {
   <div class="relative">
     <button
       id="__locale-selector"
-      @mousedown="toggleMenu"
+      @click="toggleMenu"
       class="grid size-8 place-items-center rounded-full bg-catppuccin-800 transition-[background-color] active:cursor-default hover:bg-catppuccin-600"
       title="Change a website locale"
       aria-label="Change a website locale"
@@ -40,7 +38,7 @@ onClickOutside(target, event => {
     </button>
     <Transition name="slide-fade">
       <div ref="target" v-show="opened" class="absolute right-0 top-10 flex flex-col items-start gap-1 rounded-md bg-catppuccin-900 p-1">
-        <LocaleSelectors :apply="selectTranslations" :current="translations" />
+        <LocaleSelectors @selected="opened = false" />
       </div>
     </Transition>
   </div>

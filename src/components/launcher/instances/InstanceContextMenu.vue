@@ -2,7 +2,11 @@
 import type { LauncherInstanceType } from "@/types/launcher-instance.type.ts";
 import { computed, inject, shallowRef, useTemplateRef } from "vue";
 import { onClickOutside, useEventListener } from "@vueuse/core";
-import { Deleted, LauncherInstanceContextMenuItems, UnknownInstance } from "@/constants/launcher.ts";
+import {
+  Deleted,
+  LauncherInstanceContextMenuItems,
+  UnknownInstance,
+} from "@/constants/launcher.ts";
 import Image from "@/components/base/Image.vue";
 import { useCurrentInstance } from "@/lib/stores/launcher/current-instance.ts";
 import { useAllInstances } from "@/lib/stores/launcher/all-instances.ts";
@@ -30,7 +34,7 @@ const contextMenu = shallowRef<{
 const currentInstanceStore = useCurrentInstance();
 const allInstances = useAllInstances();
 
-const closeContextMenu = () => {
+const closeContextMenu = (): void => {
   contextMenu.value = {
     ...contextMenu.value,
     "opened": false,

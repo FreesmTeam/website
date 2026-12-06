@@ -32,7 +32,11 @@ function select(profile: { "Name": TranslationsKeyType; "Image"?: string }): voi
 
 onClickOutside(target, event => {
   // Don't close dropdown if target element was a dropdown toggle button
-  if (event.target === null || !("id" in event.target) || event.target.id === "__profile-selector") {
+  if (
+    event.target === null   ||
+    !("id" in event.target) ||
+    event.target.id === "__profile-selector"
+  ) {
     return;
   }
 

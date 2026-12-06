@@ -3,7 +3,7 @@ import { AccentAnimationKey } from "@/constants/application.ts";
 
 export const useAccentAnimation = defineStore("accent-animation", {
   "state": () => ({
-    "enabled": localStorage?.getItem?.(AccentAnimationKey) === "true",
+    "enabled": false,
   }),
   "actions": {
     "toggle"() {

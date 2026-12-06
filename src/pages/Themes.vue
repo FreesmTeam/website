@@ -5,14 +5,6 @@ import ThemeGenerator from "@/components/themes/ThemeGenerator.vue";
 import { TranslationsContextKey } from "@/constants/application.ts";
 import type { TranslationsReferenceType } from "@/types/translations-reference.type.ts";
 
-document.title = "Themes - Freesm Launcher";
-document
-  ?.querySelector?.("meta[name=\"description\"]")
-  ?.setAttribute?.(
-    "content",
-    "Easily create and preview your Freesm Launcher theme in real-time.",
-  );
-
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
 </script>
 

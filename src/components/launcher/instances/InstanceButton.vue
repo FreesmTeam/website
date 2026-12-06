@@ -31,7 +31,9 @@ const isLaunched = computed(
   () => instance.Id === currentInstanceStore.launched,
 );
 const instanceIconFilters = computed(() => (
-  instance.Name === currentInstance.value.Name ? "saturate-[200%] contrast-[20%] brightness-[125%]" : ""
+  instance.Name === currentInstance.value.Name
+    ? "saturate-[200%] contrast-[20%] brightness-[125%]"
+    : ""
 ));
 
 const textareaTarget = useTemplateRef<HTMLElement>("textareaTarget");
@@ -50,10 +52,10 @@ onClickOutside(textareaTarget, () => {
   allInstancesStore.rename(instance.Id, renamingValue.value);
 });
 
-function selectInstance() {
+function selectInstance(): void {
   currentInstanceStore.setCurrent(instance.Id);
 }
-function handleTextareaKeys(event: KeyboardEvent) {
+function handleTextareaKeys(event: KeyboardEvent): void {
   if (event.key !== "Enter") {
     return;
   }
@@ -67,7 +69,7 @@ function handleTextareaKeys(event: KeyboardEvent) {
 
   allInstancesStore.rename(instance.Id, renamingValue.value);
 }
-function handleDoubleClick() {
+function handleDoubleClick(): void {
   currentInstanceStore.setLaunched(instance.Id);
 }
 </script>
@@ -76,7 +78,7 @@ function handleDoubleClick() {
   <div class="relative">
     <InstanceContextMenu
       :instance="instance"
-      :selectInstance="selectInstance"
+      :select-instance="selectInstance"
     />
     <button
       :id="`__instance-selector-${instance.Id}`"
@@ -91,7 +93,9 @@ function handleDoubleClick() {
         ]"
       />
       <Image
-        :class-names="`pointer-events-none w-12 h-12 !transition-[opacity,filter] ${instanceIconFilters}`"
+        :class-names="
+          `pointer-events-none w-12 h-12 !transition-[opacity,filter] ${instanceIconFilters}`
+        "
         :src="instance.Icon"
         :alt="`${instance.Name}'s instance icon`"
       />

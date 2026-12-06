@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* eslint-disable max-lines */
 import type { DefaultCSS } from "@/constants/customization.ts";
 import { computed, type UnwrapRef } from "vue";
 import { useDebounceFn } from "@vueuse/core";
@@ -55,7 +56,7 @@ const handleColorInput = useDebounceFn(({ target }: { "target": unknown }) => {
     return;
   }
 
-  // holy fuck, i'm completely confused at this point
+  // Holy fuck, i'm completely confused at this point
   switch (data.name) {
     case "QToolButton:pressed": {
       modifyStyles({
@@ -112,7 +113,7 @@ const handleColorInput = useDebounceFn(({ target }: { "target": unknown }) => {
     }
   }
 }, 300);
-const handleNumberChange = ({ target }: { "target": unknown }) => {
+const handleNumberChange = ({ target }: { "target": unknown }): void => {
   const data = target as Partial<{ "name": string; "value": string }>;
 
   if (!data?.name || !data?.value) {
@@ -131,7 +132,7 @@ const handleNumberChange = ({ target }: { "target": unknown }) => {
   });
 };
 
-function selectAccent() {
+function selectAccent(): void {
   // ???
   modifyStyles({
     ...styles,
@@ -171,7 +172,7 @@ function selectAccent() {
 }
 
 // Unwraps 'ComputedRef<T>' and gets a constant array
-function toggleButton(selector: UnwrapRef<typeof styleResetButtons>[number]["selector"]) {
+function toggleButton(selector: UnwrapRef<typeof styleResetButtons>[number]["selector"]): void {
   modifyStyles({
     ...styles,
     [selector]: {
@@ -182,7 +183,7 @@ function toggleButton(selector: UnwrapRef<typeof styleResetButtons>[number]["sel
   });
 }
 
-function getPushButtonBackground(inputBackground: false | string, borderless: boolean) {
+function getPushButtonBackground(inputBackground: false | string, borderless: boolean): string {
   if (borderless && (inputBackground === false)) {
     return "transparent";
   }

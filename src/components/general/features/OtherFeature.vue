@@ -28,7 +28,7 @@ const playtime = computed(() => {
   return { minutes, formattedSeconds };
 });
 
-function toggle() {
+function toggle(): void {
   if (isActive.value) {
     pause();
 
@@ -50,7 +50,9 @@ function toggle() {
           aria-label="Toggle Discord RPC"
           @click="toggle"
         >
-          <span :class="['block size-4 sm:size-5', isActive ? 'i-lucide-pause' : 'i-lucide-play']" />
+          <span
+            :class="['block size-4 sm:size-5', isActive ? 'i-lucide-pause' : 'i-lucide-play']"
+          />
         </button>
       </div>
       <div class="flex flex-nowrap gap-4">

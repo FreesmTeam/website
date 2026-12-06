@@ -1,17 +1,14 @@
 import type { TranslationsKeyType } from "@/types/translations-key.type.ts";
-import type { GithubReleasesType } from "@/types/github-releases.type.ts";
 
 export const ApplicationName = "Freesm Launcher";
 
 export const TranslationsContextKey = Symbol();
-export const TranslationsSelectorContextKey = Symbol();
 export const LauncherContextKey = Symbol();
 export const LauncherModalContextKey = Symbol();
 export const LauncherModalEmbedContextKey = Symbol();
 export const PageWrapperContextKey = Symbol();
 export const DesktopTerminalContextKey = Symbol();
 
-export const TranslationsKey = "translations";
 export const AccentAnimationKey = "accent-animation";
 export const MobileSwipesKey = "mobile-swipes";
 export const ThemeGeneratorKeys = {
@@ -50,23 +47,6 @@ export const FeaturesSection: Array<{
     "Reverse"    : true,
   },
 ];
-
-export const FallbackLauncherData: GithubReleasesType = {
-  "Name": "Since an error has occurred, here are fallback links to Freesm Launcher Maple 2.2.1." + " " +
-    "For the latest version, please visit <a class=\"underline\" target=\"_blank\" href=\"https://github.com/FreesmTeam/FreesmLauncher/releases\">GitHub</a>",
-  "Releases" : "https://github.com/FreesmTeam/FreesmLauncher/releases",
-  "Downloads": {
-    "runtime-qt6-linux"        : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Linux-Qt6-Portable-2.2.1.tar.gz",
-    "runtime-app-image"        : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Linux-x86_64.AppImage",
-    "runtime-macos"            : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-macOS-2.2.1.zip",
-    "runtime-setup-msvc-x86"   : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MSVC-Setup-2.2.1.exe",
-    "runtime-setup-mingw"      : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MinGW-w64-Setup-2.2.1.exe",
-    "runtime-setup-msvc-arm"   : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MSVC-arm64-Setup-2.2.1.exe",
-    "runtime-portable-msvc-x86": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MSVC-Portable-2.2.1.zip",
-    "runtime-portable-mingw"   : "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MinGW-w64-Portable-2.2.1.zip",
-    "runtime-portable-msvc-arm": "https://github.com/FreesmTeam/FreesmLauncher/releases/download/2.2.1/FreesmLauncher-Windows-MSVC-arm64-Setup-2.2.1.exe",
-  },
-};
 
 export const FreesmIssues: Array<{
   "Name"  : TranslationsKeyType;

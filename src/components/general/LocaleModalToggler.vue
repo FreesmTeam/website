@@ -2,16 +2,14 @@
 import Modal from "@/components/base/Modal.vue";
 import World from "@/components/icons/World.vue";
 import { inject } from "vue";
-import type { TranslationsSelectorType } from "@/types/translations-selector.type.ts";
 import LocaleSelectors from "@/components/general/LocaleSelectors.vue";
 import { useAccentAnimation } from "@/lib/stores/misc/accent-animations.ts";
 import { useMobileSwipes } from "@/lib/stores/misc/mobile-swipes.ts";
 import { useVibrate } from "@vueuse/core";
 import type { TranslationsReferenceType } from "@/types/translations-reference.type.ts";
-import { TranslationsContextKey, TranslationsSelectorContextKey } from "@/constants/application.ts";
+import { TranslationsContextKey } from "@/constants/application.ts";
 
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
-const selectTranslations = inject<TranslationsSelectorType>(TranslationsSelectorContextKey);
 
 const { shown, toggle } = defineProps<{
   "shown" : boolean;
@@ -23,11 +21,11 @@ const { vibrate } = useVibrate({ "pattern": [15] });
 const accentAnimationStore = useAccentAnimation();
 const mobileSwipesStore = useMobileSwipes();
 
-function toggleAnimations() {
+function toggleAnimations(): void {
   accentAnimationStore.toggle();
   vibrate();
 }
-function toggleSwipes() {
+function toggleSwipes(): void {
   mobileSwipesStore.toggle();
   vibrate();
 }
@@ -45,8 +43,10 @@ function toggleSwipes() {
   >
     <span
       :class="[
-        'relative flex justify-center h-8 rounded-full duration-200 transition-[width,background-color]',
-        'group-hover:before:bg-[theme(colors.white/.02)] group-active:before:bg-[theme(colors.white/.02)]',
+        'relative flex justify-center h-8 rounded-full duration-200',
+        'transition-[width,background-color]',
+        'group-hover:before:bg-[theme(colors.white/.02)]',
+        'group-active:before:bg-[theme(colors.white/.02)]',
         'before:w-18 before:h-full before:rounded-full before:absolute before:content-empty',
         shown
           ? 'w-18 bg-catppuccin-600'
@@ -78,7 +78,7 @@ function toggleSwipes() {
       </div>
       <div class="h-[1px] w-full bg-catppuccin-700" />
       <div class="max-h-52 flex flex-col gap-2 overflow-y-auto">
-        <LocaleSelectors :apply="selectTranslations" :current="translations" />
+        <LocaleSelectors @selected="toggle()" />
       </div>
       <div class="h-[1px] w-full bg-catppuccin-700" />
       <div class="flex flex-col gap-2">

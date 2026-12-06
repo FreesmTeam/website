@@ -7,14 +7,6 @@ import type { TranslationsReferenceType } from "@/types/translations-reference.t
 import { TranslationsContextKey } from "@/constants/application.ts";
 
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
-
-document.title = "FAQ - Freesm Launcher";
-document
-  ?.querySelector?.("meta[name=\"description\"]")
-  ?.setAttribute?.(
-    "content",
-    "A collection of helpful information for frequent problems when using Freesm Launcher.",
-  );
 </script>
 
 <template>

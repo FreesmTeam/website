@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { DownloadLinks } from "@/constants/routes.ts";
-import { UAParser } from "ua-parser-js";
-import { getPlatformName } from "@/lib/helpers/get-platform-name.ts";
+import { usePlatform } from "@/lib/helpers/use-platform.ts";
 import { computed, inject } from "vue";
 import type { GithubReleasesType } from "@/types/github-releases.type.ts";
 import type { GithubReleaseLinkType } from "@/types/github-release-link.type.ts";
@@ -10,30 +9,18 @@ import { TranslationsContextKey } from "@/constants/application.ts";
 
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
 
-const { data, isPending } = defineProps<{
-  "data"     : GithubReleasesType | undefined;
-  "isPending": boolean;
-}>();
+const { data } = defineProps<{ "data": GithubReleasesType }>();
 
-const { os } = UAParser(navigator.userAgent);
-const platform = getPlatformName(os?.name);
+const platform = usePlatform();
 
 const sortedDownloadLinks = computed(() => {
-  return DownloadLinks
-    // make user's platform a first element in the array
-    .sort((_, current) => (current.Title === platform ? 1 : -1));
+  return DownloadLinks.toSorted(
+    (a, b) => Number(b.Title === platform.value) - Number(a.Title === platform.value),
+  );
 });
 
-function getActualLink(input: GithubReleaseLinkType | `https://${string}`): string | undefined {
-  if (isPending && input.startsWith("runtime")) {
-    return undefined;
-  }
-
-  if (data === undefined || isPending || input.startsWith("https://")) {
-    return input;
-  }
-
-  return data.Downloads[input as GithubReleaseLinkType];
+function getActualLink(input: GithubReleaseLinkType | `https://${string}`): string {
+  return input.startsWith("https://") ? input : data.Downloads[input as GithubReleaseLinkType];
 }
 
 const recommendedLink = "runtime-setup-msvc-x86";
@@ -51,10 +38,7 @@ const recommendedLink = "runtime-setup-msvc-x86";
           :class="[
             'flex flex-nowrap items-center gap-4',
             'rounded-md bg-catppuccin-900 p-4 transition-[opacity,background-color]',
-            getActualLink(recommendedLink) === undefined ||
-            getActualLink(recommendedLink)?.startsWith?.('runtime')
-              ? 'opacity-60 cursor-progress'
-              : 'hover:bg-catppuccin-800',
+            'hover:bg-catppuccin-800',
           ]"
           target="_blank"
         >
@@ -84,9 +68,7 @@ const recommendedLink = "runtime-setup-msvc-x86";
           :class="[
             'flex flex-nowrap items-center gap-4',
             'rounded-md bg-catppuccin-900 p-4 transition-[opacity,background-color]',
-            getActualLink(link.Link) === undefined || getActualLink(link.Link)?.startsWith?.('runtime')
-              ? 'opacity-60 cursor-progress'
-              : 'hover:bg-catppuccin-800',
+            'hover:bg-catppuccin-800',
           ]"
           target="_blank"
         >

@@ -19,7 +19,7 @@ const deletingInstance = computed((): LauncherInstanceType | undefined => {
     .find(searching => searching.Deleted === Deleted.Process);
 });
 
-function deleteInstance() {
+function deleteInstance(): void {
   if (deletingInstance.value === undefined) {
     return;
   }
@@ -27,7 +27,7 @@ function deleteInstance() {
   currentInstanceStore.setCurrent(UnknownInstance.Id);
   allInstances.delete(deletingInstance.value.Id);
 }
-function close() {
+function close(): void {
   allInstances.instances = allInstances
     .instances
     .map(mapping => {
@@ -49,7 +49,9 @@ const actions = [
 
 provide<ContextLauncherType>(LauncherModalContextKey, {
   close,
-  "title"    : computed(() => (translations?.value?.Messages?.["launcher.confirm-deletion.title"] ?? "")),
+  "title": computed(
+    () => (translations?.value?.Messages?.["launcher.confirm-deletion.title"] ?? ""),
+  ),
   "maximized": ref<boolean>(false),
   "maximize" : () => {},
   "minimize" : () => {},

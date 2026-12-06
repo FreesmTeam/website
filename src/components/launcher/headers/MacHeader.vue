@@ -10,9 +10,9 @@ const { contextKey, onlyCloseButton } = defineProps<{
 const { title, maximize, minimize, close } = inject<ContextLauncherType>(contextKey) ?? {
   "maximized": false,
   "title"    : ApplicationName,
-  "maximize" : () => {},
-  "minimize" : () => {},
-  "close"    : () => {},
+  "maximize" : (): void => {},
+  "minimize" : (): void => {},
+  "close"    : (): void => {},
 };
 </script>
 

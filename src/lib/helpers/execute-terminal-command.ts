@@ -4,8 +4,6 @@ import { getWeather } from "@/lib/helpers/get-weather.ts";
 import { fetchUrl } from "@/lib/helpers/fetch-url.ts";
 import { pfetch } from "@/lib/helpers/pfetch.ts";
 import { Locales } from "@/constants/locales.ts";
-import type { TranslationsType } from "@/types/translations.type.ts";
-import { fetchTranslations } from "@/lib/helpers/fetch-translations.ts";
 
 export function executeTerminalCommand({
   command,
@@ -16,7 +14,7 @@ export function executeTerminalCommand({
   close,
   onEditor,
   locale,
-  setTranslations,
+  selectLocale,
 }: {
   "command" : string;
   "term"    : WebTerm;
@@ -29,8 +27,8 @@ export function executeTerminalCommand({
     "quit"  : () => void;
     "save"  : () => void;
   }) => void;
-  "locale"         : LocaleType;
-  "setTranslations": (translations: TranslationsType) => void;
+  "locale"      : LocaleType;
+  "selectLocale": (locale: LocaleType) => void;
 }): void {
   if (command.startsWith("fetch ")) {
     fetchUrl({ command, term });
@@ -100,7 +98,7 @@ export function executeTerminalCommand({
         },
       );
 
-      const onSave = (result: string) => {
+      const onSave = (result: string): void => {
         const trimmed = result.trim();
         const pairs = trimmed.split("=");
         const locale: string = pairs?.[1];
@@ -120,10 +118,7 @@ export function executeTerminalCommand({
             term.clearBelow();
           }, 2000);
         } else {
-          fetchTranslations({ "locale": selectedValidLocale, setTranslations })
-            .catch((error: unknown) => {
-              console.error("Couldn't retrieve translations (terminal command):", error);
-            });
+          selectLocale(selectedValidLocale);
         }
       };
 
@@ -194,7 +189,8 @@ export function executeTerminalCommand({
         term.clearTerminal();
         term.display.pushContent("Welcome to " +
           "<span class='" +
-          "animated-accent-text transition-[color] duration-2000 ease-linear brightness-70 underline" +
+          "animated-accent-text transition-[color] duration-2000 " +
+          "ease-linear brightness-70 underline" +
           "'>" +
           "Freesm 1.0 LTS" +
           "</span> (GNU/Linux 6.8.0-36-generic x86_64)\n* help", true);
@@ -239,6 +235,7 @@ export function executeTerminalCommand({
             }
           });
       } catch {
+        // eslint-disable-next-line no-console
         console.log("'getBattery' is not supported'");
         term.write(pfetch({ platform, browser, engine }));
       }

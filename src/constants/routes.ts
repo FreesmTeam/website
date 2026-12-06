@@ -1,5 +1,5 @@
-import { createRoute } from "@kitbag/router";
-import { defineAsyncComponent } from "vue";
+/* eslint-disable max-lines */
+import { RuntimeDownloadLink } from "@/constants/downloads.ts";
 import Compass from "@/components/icons/Compass.vue";
 import Book from "@/components/icons/Book.vue";
 import Downloading from "@/components/icons/Downloading.vue";
@@ -63,14 +63,6 @@ export const Redirects: {
     "/"         : "/themes",
   },
 };
-export const RoutesConfiguration = Object
-  .values(Routes)
-  .map(({ Key, Path }) => createRoute({
-    "name"     : Key,
-    "path"     : Path,
-    "component": defineAsyncComponent(() => import(`@/pages/${Key}.vue`)),
-  }));
-
 export const Socials = {
   "Github": {
     "Home"      : "https://github.com/FreesmTeam/FreesmLauncher",
@@ -227,10 +219,14 @@ export const TeamSocials: {
         "Height": 48,
       },
       {
-        "Link"  : "https://github.com/Noctilune/ShatteredPrism",
-        "Image" : "https://raw.githubusercontent.com/Noctilune/ShatteredPrism/develop/program_info/shatteredprism-header.svg",
-        "Label" : "ShatteredPrism",
-        // The empty spacing is bigger in ShatteredPrism logo than the ElyPrismLauncher one, so we use another value
+        "Link" : "https://github.com/Noctilune/ShatteredPrism",
+        "Image": "https://raw.githubusercontent.com/Noctilune/ShatteredPrism/develop/program_info/shatteredprism-header.svg",
+        "Label": "ShatteredPrism",
+
+        /*
+         * The empty spacing is bigger in ShatteredPrism logo than the ElyPrismLauncher one,
+         * so we use another value
+         */
         "Height": 64,
       },
     ],
@@ -252,17 +248,6 @@ export const ExternalLinks = [
   },
 ] as const;
 
-export const RuntimeDownloadLink = {
-  "AppImage"       : "runtime-app-image",
-  "Qt6Linux"       : "runtime-qt6-linux",
-  "macOS"          : "runtime-macos",
-  "PortableMSVCARM": "runtime-portable-msvc-arm",
-  "PortableMSVCX86": "runtime-portable-msvc-x86",
-  "PortableMinGW"  : "runtime-portable-mingw",
-  "SetupMSVCARM"   : "runtime-setup-msvc-arm",
-  "SetupMSVCX86"   : "runtime-setup-msvc-x86",
-  "SetupMinGW"     : "runtime-setup-mingw",
-} as const;
 export const DownloadLinks: Array<{
   "Title": ReturnType<typeof getPlatformName>;
   "Links": Array<{

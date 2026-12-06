@@ -11,13 +11,14 @@ const parsed = computed((): {
   "widgets": string;
 } => {
   try {
-    // we already validated everything before this point
+    // We already validated everything before this point
     return JSON.parse(code) as ({
       "colors" : typeof DefaultColors & Record<"fadeAmount", number> & Record<"fadeColor", string>;
       "name"   : string;
       "widgets": string;
     });
   } catch (error: unknown) {
+    // eslint-disable-next-line no-console
     console.error("Couldn't parse the provided code in JsonColorize.vue. Really?", error);
 
     return {

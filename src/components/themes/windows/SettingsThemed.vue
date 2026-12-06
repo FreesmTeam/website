@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/* eslint-disable max-lines */
 import Image from "@/components/base/Image.vue";
 import { useCatPackState } from "@/lib/stores/launcher/cat-pack-state.ts";
 
@@ -47,7 +48,7 @@ const buttons = [
 const itemsThemesSettings = [
   { "name": "Icons", "input": "Lucide (White)" },
   { "name": "Widgets", "input": "Custom" },
-  // users will be able to change cat packs only from the home page, so no need for reactivity
+  // Users will be able to change cat packs only from the home page, so no need for reactivity
   { "name": "Cat", "input": catPackStore.name },
 ];
 </script>

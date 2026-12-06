@@ -19,7 +19,7 @@ export function readThemeGeneratorStyles(): typeof DefaultCSS {
   if (
     typeof parsed !== "object" ||
     parsed === null ||
-    // a shallow validation that at least one element is present
+    // A shallow validation that at least one element is present
     !("LayoutBorder" in parsed)
   ) {
     return DefaultCSS;

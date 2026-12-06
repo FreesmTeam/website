@@ -52,7 +52,11 @@ const playtimeText = computed((): {
       " " +
       (
         instanceMinutes > 0
-          ? instanceMinutes + (translations?.value?.Messages?.["launcher.minutes-short"] ?? "") + " "
+          ? (
+            instanceMinutes +
+            (translations?.value?.Messages?.["launcher.minutes-short"] ?? "") +
+            " "
+          )
           : ""
       ) +
       instanceSecondsRemaining +
@@ -100,16 +104,12 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="h-9 w-full flex items-center justify-between gap-2 rounded-b-md bg-[#09090e] p-2">
-    <div class="px-4 text-nowrap text-[10px] text-[#cdd6f4] sm:text-[13px]">
-      <p class="w-fit text-nowrap">
-        {{ playtimeText.instance }}
-      </p>
-    </div>
-    <div class="px-4 text-nowrap text-[10px] text-[#cdd6f4] sm:text-[13px]">
-      <p class="w-fit text-nowrap">
-        {{ playtimeText.overall }}
-      </p>
-    </div>
+  <div class="min-h-9 w-full flex items-center justify-between gap-2 rounded-b-md bg-[#09090e] p-2 text-[10px] text-[#cdd6f4] sm:text-[13px]">
+    <p class="min-w-0 break-anywhere px-2 sm:px-4">
+      {{ playtimeText.instance }}
+    </p>
+    <p class="min-w-0 break-anywhere px-2 text-right sm:px-4">
+      {{ playtimeText.overall }}
+    </p>
   </div>
 </template>
