@@ -9,6 +9,7 @@ export const Locales = [
   // The ordering of the next locales is based on the number of speakers worldwide
   "es",
   "id",
+  "ja",
   "fa",
   "pl",
 ] as const;
