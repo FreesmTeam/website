@@ -1,9 +1,9 @@
 <div align="center">
 
-<img width="160" height="160" align="center" src="https://github.com/FreesmTeam/FreesmLauncher/raw/develop/docs/favicon.webp" alt="Favicon">
+<img width="160" height="160" align="center" src="https://github.com/FreesmTeam/FreesmLauncher/raw/develop/docs/assets/favicon.webp" alt="Favicon">
 
 <h1>
-  <a style="color:#f5c2e7" href="https://new.freesmlauncher.org/">Freesm Launcher Website</a>
+  <a style="color:#f5c2e7" href="https://freesmlauncher.org/">Freesm Launcher Website</a>
 </h1>
 
 <img alt="Vue.js Logo" src="https://img.shields.io/badge/vuejs-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D">
