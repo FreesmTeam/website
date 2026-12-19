@@ -5,6 +5,8 @@ on:
     branches: [main]
   schedule:
     - cron: "15,45 * * * *"
+  workflow_dispatch:
+
 
 permissions: {}
 
