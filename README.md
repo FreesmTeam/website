@@ -33,26 +33,30 @@ If you want to add a new locale:
 
 ### Building
 
+<div align="left">
+
 ```shell
 git clone https://github.com/FreesmTeam/website
 cd website
 bun i
-bun dev
 ```
+
+</div>
+
+- Development (with [HMR](https://vite.dev/guide/features#hot-module-replacement)): `bun dev`
+- Release (statically generated files): `bun run build`
 
 ### Repositories
 
 [![repo-card]](https://github.com/freesmteam/freesmlauncher)
 
-<!--
 ### Credits
 
 Thank you to all the people who have contributed!
 
 <a href="https://github.com/freesmteam/website/graphs/contributors">
-  <img alt="Freesm Launcher website contributors" src="https://contrib.rocks/image?repo=freesmteam/website" width="64"/>
+  <img alt="Freesm Launcher website contributors" src="https://contrib.rocks/image?repo=freesmteam/website" height="64" />
 </a>
--->
 
 ## License
 
