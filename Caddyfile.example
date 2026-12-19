@@ -4,18 +4,13 @@
         rewrite * /404.html
         file_server
     }
-    handle /feed {
-        reverse_proxy localhost:00000
-        encode gzip
-    }
-    handle /api/badges/telegram {
-        reverse_proxy localhost:00000
-        encode gzip
-    }
 
     handle {
         root * /home/github/website/.output/public
         encode gzip
+
+        header /feed Content-Type "text/xml"
+        header /api/badges/telegram Content-Type "application/json"
 
         redir /telegram https://t.me/freesmteam
         redir /discord https://discord.gg/6jjw4gjy4w
@@ -30,7 +25,7 @@
         @cors_preflight method OPTIONS
 
         header {
-            Cache-Control max-age=3600
+            Cache-Control max-age=1800
             Access-Control-Allow-Origin "{header.origin}"
             Vary Origin
             Access-Control-Expose-Headers "Authorization"
@@ -40,7 +35,7 @@
         handle @cors_preflight {
             header {
                 Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE"
-                Access-Control-Max-Age "3600"
+                Access-Control-Max-Age "1800"
             }
             respond "" 204
         }
