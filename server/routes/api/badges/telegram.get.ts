@@ -1,4 +1,8 @@
 export default defineEventHandler(async event => {
+  if (!process.env.TELEGRAM_BOT_TOKEN) {
+    throw new Error("The Telegram bot token is missing");
+  }
+
   setHeader(event, "content-type", "application/json");
 
   const headers = new Headers({ "User-Agent": "FreesmTeam-Website-Pre-Render" });
