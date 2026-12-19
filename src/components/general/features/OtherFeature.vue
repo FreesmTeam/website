@@ -16,8 +16,17 @@ const currentInstance = computed(
 );
 
 const { "counter": seconds, pause, resume, isActive } = useInterval(1000, {
-  "controls": true,
+  "controls" : true,
+
+  /*
+   * Since the interval in SSR is inactive, we stumble upon hydration mismatches,
+   * so we make this interval lazily activated (in 'onMounted')
+   */
+  "immediate": false,
 });
+
+onMounted(resume);
+
 const playtime = computed(() => {
   const minutes = Math.floor(seconds.value / 60);
   const secondsRemaining = seconds.value % 60;
