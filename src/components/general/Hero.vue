@@ -17,11 +17,14 @@ const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
 
 <template>
   <div class="mx-auto max-w-240 flex flex-col gap-8 px-4 pt-12">
-    <p class="text-right-to-left select-text text-center text-balance text-5xl text-white font-bold sm:text-7xl">
+    <p
+      class="text-right-to-left select-text text-center text-balance text-5xl text-white font-bold transition-[opacity] sm:text-7xl"
+      :style="{ 'opacity': platform ? 1 : 0 }"
+    >
       <span>{{ translations?.Messages?.["pages.home.hero.title"] }}</span>
       {{ " " }}
       <span class="animated-accent-text transition-[color] duration-2000 ease-linear">
-        {{ platform ?? 'Windows, Linux, macOS' }}
+        {{ platform ?? '(^_^)' }}
       </span>
     </p>
     <p class="select-text text-center text-balance text-lg text-gray-400 sm:text-2xl">
@@ -33,7 +36,10 @@ const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
         class="animated-accent-background flex items-center gap-2 rounded-md px-4 py-2 text-center text-balance text-[18px] text-black font-bold transition-[background-color,opacity] duration-[2000ms,150ms] ease-[linear,in-out] hover:opacity-70"
       >
         <div class="grid min-h-6 min-w-6 place-items-center">
-          <div :class="['w-6 h-6', icon]" />
+          <div
+            :class="['w-6 h-6 transition-[opacity]', icon]"
+            :style="{ 'opacity': platform ? 1 : 0 }"
+          />
         </div>
         {{ translations?.Messages?.["pages.home.hero.download-now"] }}
       </NuxtLink>

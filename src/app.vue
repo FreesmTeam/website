@@ -5,7 +5,6 @@ import SwipePager from "@/components/layout/SwipePager.vue";
 import {
   AccentAnimationKey,
   MobileSwipesKey,
-  PageWrapperContextKey,
   TranslationsContextKey,
 } from "@/constants/application";
 import { localePath, Locales, resolveLocale } from "@/constants/locales";
@@ -17,15 +16,10 @@ const route = useRoute();
 const sitePath = useSitePath();
 const catalogs = useTranslationCatalogs();
 const translations = computed(() => catalogs.value[resolveLocale(route.meta.locale)]);
-const scrollLocked = ref(false);
 
 provide(TranslationsContextKey, translations);
-provide(PageWrapperContextKey, (locked: boolean) => {
-  scrollLocked.value = locked;
-});
 
 useHead({ "link": [{ "rel": "icon", "href": sitePath("/favicon.ico") }] });
-
 useHead(() => {
   if (!translations.value) return {};
 
@@ -84,6 +78,6 @@ onMounted(() => {
 
 <template>
   <Layout>
-    <SwipePager :locked="scrollLocked" />
+    <SwipePager />
   </Layout>
 </template>

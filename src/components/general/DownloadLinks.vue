@@ -36,17 +36,17 @@ const recommendedLink = "runtime-setup-msvc-x86";
         <a
           :href="getActualLink(recommendedLink)"
           :class="[
-            'flex flex-nowrap items-center gap-4',
-            'rounded-md bg-catppuccin-900 p-4 transition-[opacity,background-color]',
-            'hover:bg-catppuccin-800',
+            'flex flex-nowrap items-center gap-4 text-black',
+            'rounded-md animated-accent-background p-4 opacity-100 hover:opacity-80',
+            'transition-[background-color,opacity] duration-[2000ms,150ms]',
           ]"
           target="_blank"
         >
-          <div class="grid size-16 place-items-center rounded-md bg-catppuccin-800">
+          <div class="grid size-16 place-items-center">
             <div class="i-mdi-microsoft-windows size-8" />
           </div>
           <div class="flex flex-col gap-2">
-            <p class="select-text text-sm text-gray-300 leading-none">
+            <p class="select-text text-sm text-neutral-900 leading-none">
               .exe, x86_64
             </p>
             <p class="select-text text-xl font-semibold leading-none">

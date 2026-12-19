@@ -7,9 +7,12 @@ import type { TranslationsReferenceType } from "@/types/translations-reference.t
 const translations = inject<TranslationsReferenceType>(TranslationsContextKey);
 
 const maximized = ref<{
-  "Link": string;
-  "Text": string;
+  "Link" : string;
+  "Text" : string;
+  "Ratio": number;
 } | undefined>(undefined);
+
+const reference = useTemplateRef<HTMLElement>("issues");
 
 function extractID(input: string): string {
   // 'pages.faq.issues.{issue}.title'
@@ -22,31 +25,21 @@ function extractID(input: string): string {
   return parts.pop() ?? "unknown";
 }
 
-function scrollIntoSection(hash?: string): void {
-  const issueHash: string = hash ?? location.hash;
+function scrollIntoSection(): void {
+  const hash: string = location.hash.slice(1);
 
-  if (issueHash === "") {
-    return;
-  }
+  if (!hash || !reference.value) return;
 
-  const scrollElement = document.getElementById(issueHash.slice(1));
+  const id: string = `#${CSS.escape(hash)}`;
 
-  if (scrollElement === null) {
-    return;
-  }
-
-  document
-    .getElementById("__scroll-target__workaround")
-    ?.scrollTo?.({
-      "top": scrollElement.offsetTop,
-    });
+  reference.value.querySelector<HTMLElement>(id)?.scrollIntoView?.({ "block": "start" });
 }
 
 onMounted(scrollIntoSection);
 </script>
 
 <template>
-  <div class="mx-auto my-12 max-w-240 flex flex-col gap-4 px-4">
+  <div ref="issues" class="mx-auto my-12 max-w-240 flex flex-col gap-4 px-4">
     <template v-for="issue in FreesmIssues" :key="issue.Name">
       <a
         :id="extractID(issue.Name)"
@@ -65,9 +58,7 @@ onMounted(scrollIntoSection);
           :key="image.Text"
           :src="image.Link"
           :alt="image.Text"
-          :style="{
-            aspectRatio: image.Ratio,
-          }"
+          :style="{ 'aspectRatio': image.Ratio }"
           class-names="h-full object-cover rounded-md cursor-zoom-in !transition-[opacity,filter] hover:brightness-70"
         />
       </div>
@@ -80,12 +71,13 @@ onMounted(scrollIntoSection);
       <div
         @click="maximized = undefined"
         v-if="maximized !== undefined"
-        class="fixed bottom-0 left-0 right-0 top-0 z-60000 flex items-center justify-center p-8 bg-[theme(colors.black/.7)]"
+        class="fixed bottom-0 left-0 right-0 top-0 z-60000 flex justify-center overflow-y-auto px-[16%] bg-[theme(colors.black/.7)]"
       >
         <Image
-          class-names="select-none max-h-full cursor-zoom-out"
+          class-names="my-auto select-none h-auto w-full cursor-zoom-out"
           :src="maximized?.Link"
           :alt="maximized?.Text"
+          :style="{ 'aspectRatio': maximized?.Ratio }"
         />
       </div>
     </Teleport>

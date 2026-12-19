@@ -16,7 +16,7 @@ const currentInstance = computed(
 );
 
 const { "counter": seconds, pause, resume, isActive } = useInterval(1000, {
-  "controls" : true,
+  "controls": true,
 
   /*
    * Since the interval in SSR is inactive, we stumble upon hydration mismatches,
