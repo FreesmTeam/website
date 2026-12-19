@@ -46,8 +46,16 @@ export default defineNuxtConfig({
       }
     },
   },
-  "nitro": { "prerender": { "routes": Pages.map(page => page.path) } },
-  "app"  : {
+  "nitro": {
+    "prerender": {
+      "routes": [
+        "/feed",
+        "/api/badges/telegram",
+        ...Pages.map(page => page.path),
+      ],
+    },
+  },
+  "app": {
     "baseURL": process.env.BASE_URL,
     "head"   : {
       "bodyAttrs": { "class": "m-0 bg-catppuccin-950 text-white select-none" },

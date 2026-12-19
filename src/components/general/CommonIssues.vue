@@ -71,7 +71,7 @@ onMounted(scrollIntoSection);
       <div
         @click="maximized = undefined"
         v-if="maximized !== undefined"
-        class="fixed bottom-0 left-0 right-0 top-0 z-60000 flex justify-center overflow-y-auto px-[16%] bg-[theme(colors.black/.7)]"
+        class="fixed bottom-0 left-0 right-0 top-0 z-60000 flex justify-center overflow-x-hidden overflow-y-auto px-[16%] bg-[theme(colors.black/.7)]"
       >
         <Image
           class-names="my-auto select-none h-auto w-full cursor-zoom-out"

@@ -20,10 +20,18 @@ type RepositoryData = {
   "assets"  : Array<{ "name": string; "browser_download_url": string }>;
 };
 
-async function getRepository(token?: string): Promise<RepositoryData> {
-  const headers = new Headers({ "Accept": "application/vnd.github+json" });
+async function getRepository(): Promise<RepositoryData> {
+  const headers = new Headers({
+    "Accept"    : "application/vnd.github+json",
+    "User-Agent": "FreesmTeam-Website-Pre-Render",
+  });
 
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (process.env.GITHUB_TOKEN) {
+    headers.set("Authorization", `Bearer ${process.env.GITHUB_TOKEN}`);
+  } else {
+    // eslint-disable-next-line no-console
+    console.warn("No GitHub token provided");
+  }
 
   const response: Response = await fetch("https://api.github.com/repos/FreesmTeam/FreesmLauncher/releases/latest", { headers });
   const repository: unknown = await response.json();
@@ -47,7 +55,7 @@ async function getRepository(token?: string): Promise<RepositoryData> {
 }
 
 async function latestRelease(): Promise<GithubReleasesType | undefined> {
-  const release = await getRepository(process.env.GITHUB_TOKEN);
+  const release = await getRepository();
   const name = release.name || release.tag_name;
   const downloads = {} as GithubReleasesType["Downloads"];
 
