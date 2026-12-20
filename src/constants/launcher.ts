@@ -96,14 +96,18 @@ export const LauncherInstances: Array<LauncherInstanceType> = [
     "Icon"   : "/assets/grass.svg",
     "Deleted": Deleted.No,
   },
-  {
-    "Id"     : EaglerCraftNewID,
-    "Name"   : EaglerCraftNewName,
-    "Version": "1.8.8",
-    "Group"  : Groups.None,
-    "Icon"   : "/assets/eagler-craft-logo.webp",
-    "Deleted": Deleted.No,
-  },
+
+  /*
+   * Can't be loaded, so we exclude it temporarily until I find another hosted endpoint
+   * {
+   *   "Id"     : EaglerCraftNewID,
+   *   "Name"   : EaglerCraftNewName,
+   *   "Version": "1.8.8",
+   *   "Group"  : Groups.None,
+   *   "Icon"   : "/assets/eagler-craft-logo.webp",
+   *   "Deleted": Deleted.No,
+   * },
+   */
   {
     "Id"     : EaglerCraftNewestID,
     "Name"   : EaglerCraftNewestName,

@@ -69,37 +69,37 @@ body[data-rtl] {
   overflow:              hidden;
 }
 .pager-panel > * { grid-area: 1 / 1 }
-.pager-preview   {
-  background-color: #09090e;
-  pointer-events:   none;
-  position:         absolute;
-  inset:            0;
+.pager-enabled .pager-panel {
+  position: absolute;
+  inset:    0;
 }
+.pager-panel[inert]:not(.pager-preview) { opacity: 0 }
 
 /* Move the outgoing and incoming pages in the same direction */
 .pager-slide-enter-active {
-  z-index:    1;
-  transition: transform 320ms cubic-bezier(.2, 0, 0, 1),
-              opacity 180ms linear 70ms;
+  z-index:   1;
+  animation: pager-enter 320ms cubic-bezier(.2, 0, 0, 1),
+             pager-fade 180ms linear 70ms backwards;
 }
 .pager-slide-leave-active {
   pointer-events: none;
-  transition:     transform 220ms cubic-bezier(.4, 0, .8, 1),
-                  opacity 110ms linear;
+  animation:      pager-leave 220ms cubic-bezier(.4, 0, .8, 1),
+                  pager-fade 110ms linear reverse forwards;
 }
 
-.pager-slide-enter-from {
-  opacity:   0;
-  transform: translateX(var(--page-travel));
+@keyframes pager-enter {
+  from { transform: translateX(var(--page-travel)) }
 }
-.pager-slide-leave-to {
-  opacity:   0;
-  transform: translateX(calc(-1 * var(--page-travel)));
+@keyframes pager-leave {
+  to { transform: translateX(calc(-1 * var(--page-travel))) }
+}
+@keyframes pager-fade {
+  from { opacity: 0 }
+  to   { opacity: 1 }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pager-slide-enter-active, .pager-slide-leave-active { transition: none }
-  .pager-slide-enter-from,   .pager-slide-leave-to     { transform:  none }
+  .pager-slide-enter-active, .pager-slide-leave-active { animation: none }
 }
 
 .fade-enter-active, .fade-leave-active {

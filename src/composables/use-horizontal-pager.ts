@@ -5,8 +5,8 @@ import { useSpring } from "./use-spring.ts";
 interface PagerOptions {
   "enabled"    : () => boolean;
   "destination": (side: "left" | "right") => string | undefined;
-  "canPreview" : (href: string) => boolean;
-  "navigate"   : (href: string) => Promise<boolean>;
+  "canPreview" : (path: string) => boolean;
+  "navigate"   : (path: string) => Promise<boolean>;
 }
 
 interface HorizontalPager {
@@ -14,13 +14,12 @@ interface HorizontalPager {
   "target"      : Ref<string | undefined>;
   "distance"    : Ref<number>;
   "scrollLocked": Ref<boolean>;
-  "handoff"     : Ref<{ "href": string; "boundary": number } | undefined>;
   "down"        : (event: PointerEvent) => void;
   "move"        : (event: PointerEvent) => void;
   "release"     : (event: PointerEvent, cancelled?: boolean) => void;
   "click"       : (event: MouseEvent) => void;
   "reset"       : () => void;
-  "pageReady"   : (path: string) => void;
+  "commitSwipe" : (path: string) => boolean;
 }
 
 interface Gesture {
@@ -43,15 +42,15 @@ export function useHorizontalPager(options: PagerOptions): HorizontalPager {
   const width = ref(0);
   const offset = ref(0);
   const dragging = ref(false);
-  // A new drag can start before Nuxt finishes mounting the previous destination.
-  const handoff = shallowRef<{ "href": string; "boundary": number }>();
+  // A new drag can start before the router confirms the previous navigation.
+  const handoff = shallowRef<{ "path": string; "boundary": number }>();
   let gesture: Gesture | undefined;
   let pendingRelease: Release | undefined;
   let restingPoint = 0;
   let suppressClick = false;
 
   const scrollLocked = computed(() => dragging.value || offset.value !== 0 || !!handoff.value);
-  const target = computed(() => handoff.value?.href ??
+  const target = computed(() => handoff.value?.path ??
     (offset.value ? options.destination(offset.value < 0 ? "left" : "right") : undefined));
   const distance = computed(() => (target.value && options.canPreview(target.value)
     ? handoff.value?.boundary ?? offset.value
@@ -143,12 +142,12 @@ export function useHorizontalPager(options: PagerOptions): HorizontalPager {
 
   function settle(goal: number, velocity: number): void {
     restingPoint = goal;
-    const href = goal ? target.value : undefined;
+    const path = goal ? target.value : undefined;
     const sign = Math.sign(offset.value);
     const finish = (): void => {
-      if (href) {
+      if (path) {
         offset.value = goal;
-        void navigate(href, goal);
+        void navigate(path, goal);
       } else reset();
     };
 
@@ -158,21 +157,21 @@ export function useHorizontalPager(options: PagerOptions): HorizontalPager {
     }, finish);
   }
 
-  async function navigate(href: string, boundary: number): Promise<void> {
-    const navigation = { href, boundary };
+  async function navigate(path: string, boundary: number): Promise<void> {
+    const navigation = { path, boundary };
 
     restingPoint = 0;
     handoff.value = navigation;
-    const accepted = await options.navigate(href).catch(() => false);
+    const accepted = await options.navigate(path).catch(() => false);
 
     if (!accepted && handoff.value === navigation) reset();
   }
 
-  function pageReady(path: string): void {
+  function commitSwipe(path: string): boolean {
     const navigation = handoff.value;
 
-    if (!navigation || navigation.href !== path) return;
-    // Keep the finger at the same visual position in the newly mounted page.
+    if (!navigation || navigation.path !== path) return false;
+    // Keep the finger at the same visual position in the newly active page.
     offset.value -= navigation.boundary;
     if (gesture) gesture.origin += navigation.boundary;
     handoff.value = undefined;
@@ -182,6 +181,8 @@ export function useHorizontalPager(options: PagerOptions): HorizontalPager {
       pendingRelease = undefined;
       finishDrag(result);
     } else if (!gesture) offset.value = 0;
+
+    return true;
   }
 
   function click(event: MouseEvent): void {
@@ -192,7 +193,7 @@ export function useHorizontalPager(options: PagerOptions): HorizontalPager {
   }
 
   return {
-    width, target, distance, scrollLocked, handoff,
-    down, move, release, click, reset, pageReady,
+    width, target, distance, scrollLocked,
+    down, move, release, click, reset, commitSwipe,
   };
 }
