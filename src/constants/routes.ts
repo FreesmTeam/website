@@ -136,6 +136,10 @@ export const TeamSocials: {
     "Key" : "pages.home.team.contributors.title",
     "List": [
       {
+        "Link" : "https://github.com/fractal-l",
+        "Image": "https://avatars.githubusercontent.com/u/99148867?v=4",
+      },
+      {
         "Link" : "https://github.com/m3oweezed",
         "Image": "https://avatars.githubusercontent.com/u/76707795?v=4",
       },
@@ -148,16 +152,28 @@ export const TeamSocials: {
         "Image": "https://avatars.githubusercontent.com/u/93695520?v=4",
       },
       {
-        "Link" : "https://github.com/MiguVT/",
+        "Link" : "https://github.com/erialsan",
+        "Image": "https://avatars.githubusercontent.com/u/151856104?v=4",
+      },
+      {
+        "Link" : "https://github.com/MiguVT",
         "Image": "https://avatars.githubusercontent.com/u/71216796?v=4",
       },
       {
-        "Link" : "https://github.com/qEniuu/",
+        "Link" : "https://github.com/qEniuu",
         "Image": "https://avatars.githubusercontent.com/u/95589434?v=4",
       },
       {
-        "Link" : "https://github.com/Impqxr/",
+        "Link" : "https://github.com/Impqxr",
         "Image": "https://avatars.githubusercontent.com/u/70816395?v=4",
+      },
+      {
+        "Link" : "https://github.com/Octol1ttle",
+        "Image": "https://avatars.githubusercontent.com/u/61277953?v=4",
+      },
+      {
+        "Link" : "https://github.com/dkhex",
+        "Image": "https://avatars.githubusercontent.com/u/33725237?v=4",
       },
       {
         "Link" : "https://github.com/viceversa03",
@@ -176,7 +192,7 @@ export const TeamSocials: {
         "Image": "https://avatars.githubusercontent.com/u/75834304?v=4",
       },
       {
-        "Link" : "https://github.com/SophrTemin/",
+        "Link" : "https://github.com/SophrTemin",
         "Image": "/deleted-avatar.webp",
       },
       {
@@ -190,6 +206,22 @@ export const TeamSocials: {
       {
         "Link" : "https://github.com/CiccioBro17",
         "Image": "https://avatars.githubusercontent.com/u/203853964?v=4",
+      },
+      {
+        "Link" : "https://github.com/Rzfan03",
+        "Image": "https://avatars.githubusercontent.com/u/177092123?v=4",
+      },
+      {
+        "Link" : "https://github.com/wongcallum",
+        "Image": "https://avatars.githubusercontent.com/u/79430821?v=4",
+      },
+      {
+        "Link" : "https://github.com/Prince527GitHub",
+        "Image": "https://avatars.githubusercontent.com/u/75485262?v=4",
+      },
+      {
+        "Link" : "https://github.com/iWisp360",
+        "Image": "https://avatars.githubusercontent.com/u/114373500?v=4",
       },
       {
         "Link" : "https://t.me/chaoticbraincat",
@@ -206,10 +238,6 @@ export const TeamSocials: {
       {
         "Link" : "https://www.chess.com/member/fonaxchess",
         "Image": "/fonaxx.webp",
-      },
-      {
-        "Link" : "https://github.com/erialsan",
-        "Image": "https://avatars.githubusercontent.com/u/151856104?v=4",
       },
     ],
   },
