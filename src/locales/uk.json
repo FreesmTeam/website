@@ -3,17 +3,20 @@
     "Code": "uk",
     "Name": "Українська",
     "Flag": "\uD83C\uDDFA\uD83C\uDDE6",
-    "RTL" : false
+    "RTL": false
   },
   "Messages": {
     "pages.not-found.title": "Ой!",
     "pages.not-found.subtitle": "Сторінку не знайдено",
     "pages.not-found.description": "Сторінка, яку ви шукаєте, могла бути видалена, її назву змінено або вона тимчасово недоступна.",
     "pages.not-found.go-to-home": "Повернутися на головну",
+    "pages.successful-login.title": "Готово",
+    "pages.successful-login.description": "Ви успішно увійшли у Freesm Launcher через обліковий запис.",
     "routes.home.name": "Головна",
     "routes.downloads.name": "Завантажити",
     "routes.faq.name": "FAQ",
     "routes.themes.name": "Теми",
+    "routes.successful-login.name": "Успішний вхід",
     "general.other": "Інше",
     "pages.home.hero.title": "Встановіть Freesm Launcher для",
     "pages.home.hero.description": "Freesm Launcher — це кастомний лаунчер для Minecraft, який дозволяє грати з офлайн-акаунтом без будь-яких обмежень.",

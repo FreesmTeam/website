@@ -217,15 +217,15 @@ export const LauncherCatPacks: Array<{
     "Image": "/assets/miside.webp",
   },
   {
-    "Name" : "Ame-chan (WSS Playground)",
+    "Name" : "Ame-chan (art by @_namori_ on twitter)",
     "Image": "/assets/ame-chan-low-opacity.webp",
   },
   {
-    "Name" : "Kita-chan (CloverWorks)",
+    "Name" : "Kita-chan (art by @11922960_ze on twitter)",
     "Image": "/assets/kita-chan.webp",
   },
   {
-    "Name" : "Plasma 6 (KDE e.V.)",
+    "Name" : "Plasma 6 (art by axo1otl. KDE e.V.)",
     "Image": "/assets/plasma-6-low-opacity.webp",
   },
   {
@@ -233,7 +233,7 @@ export const LauncherCatPacks: Array<{
     "Image": "/assets/banner-low-opacity.webp",
   },
   {
-    "Name" : "Minecraft (Winter)",
+    "Name" : "Minecraft, Winter",
     "Image": "/assets/a-mod-pack-by-our-chat-member.webp",
   },
 ];

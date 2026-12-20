@@ -3,10 +3,11 @@ import { defineNuxtConfig } from "nuxt/config";
 import { localePath, Locales } from "./src/constants/locales.ts";
 
 const Views = {
-  "/"         : "Home",
-  "/downloads": "Downloads",
-  "/faq"      : "FAQ",
-  "/themes"   : "Themes",
+  "/"                : "Home",
+  "/downloads"       : "Downloads",
+  "/faq"             : "FAQ",
+  "/themes"          : "Themes",
+  "/successful-login": "SuccessfulLogin",
 } as const;
 
 const PageFile = (name: string): string => (

@@ -3,17 +3,20 @@
     "Code": "ru",
     "Name": "Русский",
     "Flag": "\uD83C\uDDF7\uD83C\uDDFA",
-    "RTL" : false
+    "RTL": false
   },
   "Messages": {
     "pages.not-found.title": "Ой!",
     "pages.not-found.subtitle": "Страница не найдена",
     "pages.not-found.description": "Страница, которую вы открыли, не существует, либо её название было изменено, либо она временно недоступна.",
     "pages.not-found.go-to-home": "Вернуться домой",
+    "pages.successful-login.title": "Готово",
+    "pages.successful-login.description": "Вы успешно вошли в Freesm Launcher через ваш аккаунт.",
     "routes.home.name": "Главная",
     "routes.downloads.name": "Скачать",
     "routes.faq.name": "FAQ",
     "routes.themes.name": "Темы",
+    "routes.successful-login.name": "Успешный вход",
     "general.other": "Прочее",
     "pages.home.hero.title": "Установите Freesm Launcher для",
     "pages.home.hero.description": "Freesm Launcher - это кастомный лаунчер для Майнкрафта, который позволяет играть в него бесплатно.",

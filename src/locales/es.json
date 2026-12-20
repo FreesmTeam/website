@@ -3,17 +3,20 @@
     "Code": "es",
     "Name": "Español",
     "Flag": "\uD83C\uDDEA\uD83C\uDDF8",
-    "RTL" : false
+    "RTL": false
   },
   "Messages": {
     "pages.not-found.title": "¡Vaya!",
     "pages.not-found.subtitle": "Página no encontrada",
     "pages.not-found.description": "La página que buscas puede haber sido eliminada, su nombre cambió o no está disponible temporalmente.",
     "pages.not-found.go-to-home": "Ir al inicio",
+    "pages.successful-login.title": "Listo",
+    "pages.successful-login.description": "Has iniciado sesión en Freesm Launcher con tu cuenta.",
     "routes.home.name": "Inicio",
     "routes.downloads.name": "Descargas",
     "routes.faq.name": "Preguntas Frecuentes",
     "routes.themes.name": "Temas",
+    "routes.successful-login.name": "Inicio de sesión exitoso",
     "general.other": "Otros",
     "pages.home.hero.title": "Descarga Freesm Launcher para",
     "pages.home.hero.description": "Freesm Launcher es un lanzador personalizado para Minecraft que te permite jugar con una cuenta sin conexión sin restricciones.",

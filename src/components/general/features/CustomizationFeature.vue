@@ -64,7 +64,7 @@ onClickOutside(target, () => {
               :alt="`${catPackStore.name} cat pack`"
             />
             <span class="block py-1 text-sm leading-none max-sm:text-xs">
-              {{ catPackStore.name }}
+              {{ catPackStore.name.replace(/\(.*/g, "") }}
             </span>
             <span class="block py-1 text-xs opacity-50 max-sm:text-[10px]">
               check launcher

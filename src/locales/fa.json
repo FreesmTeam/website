@@ -3,17 +3,20 @@
     "Code": "fa",
     "Name": "فارسی",
     "Flag": "\uD83C\uDDEE\uD83C\uDDF7",
-    "RTL" : true
+    "RTL": true
   },
   "Messages": {
     "pages.not-found.title": "اوه!",
     "pages.not-found.subtitle": "صفحه یافت نشد.",
     "pages.not-found.description": ".صفحه ای که به دنبال آن هستید ممکن است حذف، یا نام آن تغییر و یا به طور موقت خارج از دسترس باشد.",
     "pages.not-found.go-to-home": "رفتن به خانه",
+    "pages.successful-login.title": "انجام شد",
+    "pages.successful-login.description": "شما با استفاده از حساب کاربری خود وارد Freesm Launcher شدید.",
     "routes.home.name": "خانه",
     "routes.downloads.name": "بارگیری‌ها",
     "routes.faq.name": "سوالات متداول",
     "routes.themes.name": "تم‌ها",
+    "routes.successful-login.name": "ورود موفق",
     "general.other": "سایر موارد",
     "pages.home.hero.title": "بارگیری لانچر فریزم",
     "pages.home.hero.description": "لانچر فریزم به شما اجازه می دهد تا بدون هیچ گونه محدودیتی بتوانید با اکانت آفلاین بازی کنید.",

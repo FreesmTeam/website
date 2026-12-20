@@ -3,17 +3,20 @@
     "Code": "pl",
     "Name": "Polski",
     "Flag": "\uD83C\uDDF5\uD83C\uDDF1",
-    "RTL" : false
+    "RTL": false
   },
   "Messages": {
     "pages.not-found.title": "Oj!",
     "pages.not-found.subtitle": "Strona nie została znaleziona",
     "pages.not-found.description": "Strona, której szukasz, mogła zostać usunięta, zmieniła nazwę lub jest tymczasowo niedostępna.",
     "pages.not-found.go-to-home": "Przejdź do strony głównej",
+    "pages.successful-login.title": "Gotowe",
+    "pages.successful-login.description": "Zalogowano się do Freesm Launcher przy użyciu Twojego konta.",
     "routes.home.name": "Strona główna",
     "routes.downloads.name": "Pobieranie",
     "routes.faq.name": "FAQ",
     "routes.themes.name": "Motywy",
+    "routes.successful-login.name": "Logowanie zakończone powodzeniem",
     "general.other": "Inne",
     "pages.home.hero.title": "Pobierz Freesm Launcher na",
     "pages.home.hero.description": "Freesm Launcher to jest niestandardowy launcher do Minecrafta, który pozwala grać na koncie offline bez żadnych ograniczeń.",
