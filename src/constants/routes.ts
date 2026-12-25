@@ -239,6 +239,10 @@ export const TeamSocials: {
         "Link" : "https://www.chess.com/member/fonaxchess",
         "Image": "/fonaxx.webp",
       },
+      {
+        "Link" : "https://github.com/Lamplions",
+        "Image": "https://avatars.githubusercontent.com/u/161035224?v=4",
+      },
     ],
   },
   "Special": {
